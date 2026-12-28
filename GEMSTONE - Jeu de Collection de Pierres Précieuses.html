@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#08090e" />
+  <title>GEMSTONE — Collection de Pierres Précieuses</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #08090e;
+      --bg-slate: #0f111a;
+      --bg-panel: rgba(18, 22, 34, 0.78);
+      --gold: #f5c842;
+      --emerald: #10b981;
+      --sapphire: #3b82f6;
+      --amethyst: #a855f7;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 20% 0%, #14192d 0%, #08090e 45%, #05060a 100%);
+      color: #f1f5f9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      height: 100dvh;
+      width: 100vw;
+    }
+
+    .font-display { font-family: 'Cinzel', 'Playfair Display', serif; }
+    .font-serif-luxury { font-family: 'Playfair Display', serif; }
+
+    /* App Shell */
+    #app-shell {
+      max-width: 480px;
+      height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(15, 17, 26, 0.96) 0%, rgba(8, 9, 14, 0.98) 100%);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.85), 0 0 1px rgba(245, 200, 66, 0.25);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      body { padding: 0; }
+      #app-shell {
+        border-left: 1px solid rgba(245, 200, 66, 0.14);
+        border-right: 1px solid rgba(245, 200, 66, 0.14);
+      }
+    }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(18, 22, 34, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-gold {
+      background: linear-gradient(135deg, rgba(24, 28, 42, 0.85), rgba(15, 17, 26, 0.92));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 200, 66, 0.28);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(245, 200, 66, 0.15);
+    }
+
+    /* Custom Scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Ambient Flares */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      opacity: 0.22;
+      z-index: 0;
+    }
+
+    /* Stylized SVG Gem Container */
+    .gem-art-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.10), rgba(8,9,14,0.82));
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.45), 0 8px 20px rgba(0,0,0,0.45);
+    }
+
+    /* Intro Splash Screen */
+    #intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at 50% 42%, #131932 0%, #070912 58%, #030408 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #intro-splash.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes introLogoIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.92); letter-spacing: 0.34em; }
+      100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 0.24em; }
+    }
+    @keyframes introGemPulse {
+      0% { opacity: 0; transform: scale(0.6) rotate(-10deg); }
+      55% { opacity: 1; transform: scale(1.06) rotate(0deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes introShimmer {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    .intro-gem-anim { animation: introGemPulse 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .intro-logo-anim { animation: introLogoIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; opacity: 0; }
+    .intro-shimmer-bar {
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,243,176,0.55), transparent);
+      animation: introShimmer 1.4s ease-in-out 0.65s forwards;
+      pointer-events: none;
+    }
+
+    /* Rarity Borders & Shaders */
+    .rarity-1 { border: 1.5px solid rgba(148, 163, 184, 0.45); box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+    .rarity-2 { border: 1.5px solid rgba(16, 185, 129, 0.65); box-shadow: 0 4px 18px rgba(16, 185, 129, 0.18); }
+    .rarity-3 { border: 1.5px solid rgba(59, 130, 246, 0.8); box-shadow: 0 4px 22px rgba(59, 130, 246, 0.28); }
+    .rarity-4 { border: 1.5px solid rgba(168, 85, 247, 0.9); box-shadow: 0 6px 26px rgba(168, 85, 247, 0.38); }
+    .rarity-5 {
+      border: 2px solid #f5c842;
+      box-shadow: 0 0 28px rgba(245, 200, 66, 0.42), inset 0 0 18px rgba(245, 200, 66, 0.15);
+    }
+    .rarity-6 {
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      box-shadow: 0 0 34px rgba(236, 72, 153, 0.45), 0 0 18px rgba(56, 189, 248, 0.35);
+      animation: mythicPulse 3s ease-in-out infinite;
+    }
+    .rarity-7 {
+      border: 2px solid #fef08a;
+      box-shadow: 0 0 42px rgba(245, 200, 66, 0.65), 0 0 24px rgba(168, 85, 247, 0.45), inset 0 0 25px rgba(245, 200, 66, 0.25);
+      animation: uniqueAura 2.6s ease-in-out infinite;
+    }
+
+    @keyframes mythicPulse {
+      0%, 100% { box-shadow: 0 0 26px rgba(236, 72, 153, 0.4), 0 0 14px rgba(56, 189, 248, 0.3); }
+      50% { box-shadow: 0 0 38px rgba(168, 85, 247, 0.65), 0 0 28px rgba(245, 200, 66, 0.45); }
+    }
+
+    @keyframes uniqueAura {
+      0%, 100% { box-shadow: 0 0 32px rgba(245, 200, 66, 0.55), 0 0 20px rgba(255, 255, 255, 0.25); }
+      50% { box-shadow: 0 0 54px rgba(245, 200, 66, 0.9), 0 0 36px rgba(168, 85, 247, 0.55); }
+    }
+
+    /* Holographic Sweep Overlay */
+    .holo-sweep {
+      position: relative;
+      overflow: hidden;
+    }
+    .holo-sweep::after {
+      content: '';
+      position: absolute;
+      inset: -100%;
+      background: linear-gradient(125deg, transparent 35%, rgba(255,255,255,0.22) 48%, rgba(245,200,66,0.28) 52%, transparent 65%);
+      transform: translateX(-100%) rotate(25deg);
+      animation: sweepAnim 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .holo-mythic::after {
+      background: linear-gradient(125deg, transparent 25%, rgba(56,189,248,0.28) 38%, rgba(236,72,153,0.32) 50%, rgba(245,200,66,0.35) 62%, transparent 75%);
+      animation: sweepAnim 3s ease-in-out infinite;
+    }
+    @keyframes sweepAnim {
+      0% { transform: translateX(-60%) translateY(-40%); }
+      50% { transform: translateX(60%) translateY(40%); }
+      100% { transform: translateX(60%) translateY(40%); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.35s ease-out forwards; }
+
+    @keyframes burstFlash {
+      0% { opacity: 0; transform: scale(0.2); }
+      40% { opacity: 0.95; transform: scale(1.4); }
+      100% { opacity: 0; transform: scale(2.2); }
+    }
+    .animate-flash { animation: burstFlash 0.7s ease-out forwards; }
+
+    @keyframes particleFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.15); }
+    }
+    .particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: particleFly 0.85s ease-out forwards;
+    }
+
+    /* 3D Inspector Card */
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.12s ease-out; }
+
+    /* Tactile TCG Booster Opening Styles */
+    .touch-lock {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    @keyframes foilBreath {
+      0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 18px 34px rgba(0,0,0,0.65)); }
+      50% { transform: translateY(-7px) scale(1.015); filter: drop-shadow(0 26px 42px rgba(245,200,66,0.22)); }
+    }
+    .pack-idle-glow { animation: foilBreath 3.6s ease-in-out infinite; }
+
+    @keyframes tearHintSlide {
+      0% { transform: translateX(-18px); opacity: 0.25; }
+      45% { opacity: 1; }
+      100% { transform: translateX(132px); opacity: 0; }
+    }
+    .tear-hint-arrow { animation: tearHintSlide 1.8s ease-in-out infinite; }
+
+    @keyframes tearTopFlyOff {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(110%, -95px) rotate(18deg); opacity: 0; }
+    }
+    .tear-top-fly { animation: tearTopFlyOff 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes packBodyDrop {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(42px) scale(0.88); opacity: 0; }
+    }
+    .pack-body-exit { animation: packBodyDrop 0.48s ease-in forwards; }
+
+    @keyframes swipeUpHint {
+      0% { transform: translateY(8px); opacity: 0.25; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-14px); opacity: 0; }
+    }
+    .swipe-up-chevron { animation: swipeUpHint 1.5s ease-in-out infinite; }
+
+    /* Physical Card Flip Container */
+    .tcg-flip-scene {
+      perspective: 1200px;
+      width: 254px;
+      height: 356px;
+    }
+    .tcg-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tcg-flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .tcg-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 26px;
+      overflow: hidden;
+    }
+    .tcg-front {
+      transform: rotateY(180deg);
+    }
+    .tcg-card-back {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(245,200,66,0.22) 0%, transparent 55%),
+        linear-gradient(145deg, #1b2136 0%, #0d101c 50%, #171c2e 100%);
+      border: 2px solid rgba(245,200,66,0.55);
+      box-shadow: 0 22px 45px rgba(0,0,0,0.75), inset 0 0 24px rgba(245,200,66,0.12);
+    }
+
+    /* Rarity Reveal Animations */
+    @keyframes revealGlowCommon {
+      0% { opacity: 0; transform: scale(0.92); }
+      40% { opacity: 0.45; }
+      100% { opacity: 0; transform: scale(1.18); }
+    }
+    @keyframes revealBurstRing {
+      0% { opacity: 0.9; transform: scale(0.35); }
+      100% { opacity: 0; transform: scale(1.75); }
+    }
+    @keyframes revealPrismaticSpin {
+      0% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+      35% { opacity: 0.95; }
+      100% { opacity: 0; transform: scale(1.85) rotate(120deg); }
+    }
+    .fx-ring {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .fx-r1 { animation: revealGlowCommon 0.65s ease-out forwards; background: radial-gradient(circle, rgba(148,163,184,0.45), transparent 70%); }
+    .fx-r2 { animation: revealBurstRing 0.72s ease-out forwards; border: 3px solid #10b981; box-shadow: 0 0 36px rgba(16,185,129,0.7); }
+    .fx-r3 { animation: revealBurstRing 0.78s ease-out forwards; border: 4px solid #3b82f6; box-shadow: 0 0 48px rgba(59,130,246,0.85); background: radial-gradient(circle, rgba(59,130,246,0.3), transparent 70%); }
+    .fx-r4 { animation: revealBurstRing 0.82s ease-out forwards; border: 4px solid #a855f7; box-shadow: 0 0 58px rgba(168,85,247,0.9); background: radial-gradient(circle, rgba(168,85,247,0.35), transparent 70%); }
+    .fx-r5 { animation: revealBurstRing 0.88s ease-out forwards; border: 5px solid #f5c842; box-shadow: 0 0 70px rgba(245,200,66,0.95); background: radial-gradient(circle, rgba(245,200,66,0.38), transparent 68%); }
+    .fx-r6 { animation: revealPrismaticSpin 0.95s ease-out forwards; background: conic-gradient(from 0deg, #38bdf8, #a855f7, #ec4899, #f5c842, #10b981, #38bdf8); filter: blur(18px); }
+    .fx-r7 { animation: revealPrismaticSpin 1.05s ease-out forwards; background: conic-gradient(from 0deg, #fff9db, #f5c842, #ffffff, #a855f7, #38bdf8, #f5c842, #fff9db); filter: blur(14px); }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(100% - 32px);
+      max-width: 420px;
+      pointer-events: none;
+    }
+
+    /* World Map Region Nodes */
+    .map-node { cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease; }
+    .map-node:hover { filter: drop-shadow(0 0 8px rgba(245, 200, 66, 0.9)); }
+
+    /* Bottom Nav Active Indicator */
+    .nav-btn.active { color: #f5c842; }
+    .nav-btn.active .nav-dot { opacity: 1; transform: scale(1); }
+    .nav-dot { opacity: 0; transform: scale(0); transition: all 0.2s ease; }
+
+    /* Metallic Gold Text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fff3b0 0%, #f5c842 45%, #d49b1a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Volume Slider Styling */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255,255,255,0.12);
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(245,200,66,0.65);
+    }
+
+    /* Button Press Feedback */
+    .btn-tactile:active { transform: scale(0.96); }
+  </style>
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <!-- INTRO SPLASH SCREEN (Shown once per session) -->
+  <div id="intro-splash" class="is-hidden">
+    <div id="intro-particles" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+    <div class="relative z-10 flex flex-col items-center">
+      <div class="intro-gem-anim w-24 h-24 rounded-full flex items-center justify-center mb-4" style="background: radial-gradient(circle, rgba(245,200,66,0.28), transparent 70%);">
+        <svg width="78" height="78" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="introGemGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="45%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+          <polygon points="50,6 84,36 50,94 16,36" fill="url(#introGemGrad)" stroke="#fef08a" stroke-width="2"/>
+          <polygon points="50,6 68,36 50,94 32,36" fill="rgba(255,255,255,0.34)"/>
+          <polygon points="16,36 50,36 50,6" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+      </div>
+      <div class="relative overflow-hidden px-4 py-1">
+        <h1 class="intro-logo-anim font-display text-3xl font-bold text-gold-gradient">GEMSTONE</h1>
+        <div class="intro-shimmer-bar"></div>
+      </div>
+      <p class="text-[11px] uppercase tracking-[0.28em] text-amber-200/65 mt-2">Collection de Pierres Précieuses</p>
+    </div>
+  </div>
+
+  <div id="app-shell">
+    <!-- Ambient Background Lights -->
+    <div class="ambient-orb w-64 h-64 bg-emerald-500 -top-20 -left-16"></div>
+    <div class="ambient-orb w-72 h-72 bg-purple-600 top-1/3 -right-24"></div>
+    <div class="ambient-orb w-64 h-64 bg-blue-600 bottom-10 -left-20"></div>
+
+    <!-- Top Header -->
+    <header class="relative z-10 px-4 pt-4 pb-2.5 flex items-center justify-between border-b border-white/5 bg-[#08090e]/65 backdrop-blur-md">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700 p-[1.5px] shadow-lg shadow-amber-500/20">
+          <div class="w-full h-full rounded-[10px] bg-[#0d1019] flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <polygon points="12,2 21,9 17,22 7,22 3,9" fill="url(#logoGrad)" stroke="#f5c842" stroke-width="1.2"/>
+              <polygon points="12,2 17,9 12,22 7,9" fill="rgba(255,255,255,0.22)"/>
+              <defs>
+                <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#10b981"/>
+                  <stop offset="50%" stop-color="#3b82f6"/>
+                  <stop offset="100%" stop-color="#a855f7"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1 class="font-display text-lg font-bold tracking-[0.16em] text-gold-gradient leading-none">GEMSTONE</h1>
+          <p id="header-rank" class="text-[10px] text-slate-400 tracking-wider uppercase mt-0.5">Débutant • Niv. 1</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button onclick="openAudioModal()" aria-label="Réglages audio" class="btn-tactile w-8 h-8 rounded-full glass border border-white/10 flex items-center justify-center text-amber-300">
+          <span id="header-sound-icon" class="text-xs">🔊</span>
+        </button>
+        <button onclick="switchTab('boosters')" class="btn-tactile flex items-center gap-1 px-2.5 py-1.5 rounded-full glass border border-amber-400/25 text-xs font-medium text-amber-300">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h5"/></svg>
+          <span id="header-pack-count">0</span>
+        </button>
+        <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full glass text-xs font-medium text-slate-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="header-discovered">0/38</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main id="main-content" class="relative z-10 flex-1 overflow-y-auto no-scrollbar pb-24 px-4 pt-3">
+      <!-- Dynamic views rendered by JS -->
+    </main>
+
+    <!-- Bottom Navigation Bar (5 Tabs) -->
+    <nav class="relative z-20 h-[72px] px-2 pb-2 pt-1.5 bg-[#0a0c14]/92 backdrop-blur-xl border-t border-white/10 flex items-center justify-around">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn active flex flex-col items-center justify-center gap-1 w-16 h-full text-slate-400 transition-colors btn-tactile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span class="text-[10px] font-medium tracking-wide">Accueil</span>
+        <span class="nav-dot w-1 h-1 rounded-full bg-amber-400"></span>
+      </button>
+
+      <button onclick="switchTab('boosters')" data-tab="boosters" class="nav-btn relative flex flex-col items-center justify-center gap-1 w-16 h-full text-slate-400 transition-colors btn-tactile">
+        <span id="nav-booster-badge" class="hidden absolute top-1 right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-amber-400 text-[#08090e] text-[9px] font-bold flex items-center justify-center">0</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14l1 16H4L5 4z"/><path d="M9 8h6M12 11l2.5 3.5L12 18l-2.5-3.5L12 11z"/></svg>
+        <span class="text-[10px] font-medium tracking-wide">Boosters</span>
+        <span class="nav-dot w-1 h-1 rounded-full bg-amber-400"></span>
+      </button>
+
+      <button onclick="switchTab('album')" data-tab="album" class="nav-btn flex flex-col items-center justify-center gap-1 w-16 h-full text-slate-400 transition-colors btn-tactile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span class="text-[10px] font-medium tracking-wide">Album</span>
+        <span class="nav-dot w-1 h-1 rounded-full bg-amber-400"></span>
+      </button>
+
+      <button onclick="switchTab('explore')" data-tab="explore" class="nav-btn flex flex-col items-center justify-center gap-1 w-16 h-full text-slate-400 transition-colors btn-tactile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+        <span class="text-[10px] font-medium tracking-wide">Explorer</span>
+        <span class="nav-dot w-1 h-1 rounded-full bg-amber-400"></span>
+      </button>
+
+      <button onclick="switchTab('collection')" data-tab="collection" class="nav-btn flex flex-col items-center justify-center gap-1 w-16 h-full text-slate-400 transition-colors btn-tactile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span class="text-[10px] font-medium tracking-wide">Trophées</span>
+        <span class="nav-dot w-1 h-1 rounded-full bg-amber-400"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: Audio Settings -->
+  <div id="audio-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeAudioModal()">
+    <div class="w-full max-w-xs rounded-3xl glass-gold p-5 animate-fade-up space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-base font-bold text-gold-gradient">Effets sonores</h3>
+          <p class="text-[11px] text-slate-400">Audio synthétisé compatible iOS</p>
+        </div>
+        <button onclick="closeAudioModal()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400">✕</button>
+      </div>
+
+      <div class="flex items-center justify-between rounded-2xl bg-white/[0.04] p-3 border border-white/10">
+        <span class="text-xs font-semibold text-white">Activer les sons</span>
+        <button id="audio-toggle-btn" onclick="toggleSoundEnabled()" class="btn-tactile px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-400 text-[#05060a]">Activé</button>
+      </div>
+
+      <div class="flex items-center justify-between rounded-2xl bg-white/[0.04] p-3 border border-white/10">
+        <span class="text-xs font-semibold text-white">Animation d’entrée</span>
+        <button id="intro-toggle-btn" onclick="toggleIntroEnabled()" class="btn-tactile px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-400 text-[#05060a]">Activée</button>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-[11px]">
+          <span class="text-slate-300">Volume</span>
+          <span id="audio-volume-label" class="font-bold text-amber-300">70%</span>
+        </div>
+        <input id="audio-volume-slider" type="range" min="0" max="100" value="70" oninput="setSoundVolume(this.value)" class="gold-slider w-full" />
+      </div>
+
+      <button onclick="SoundEngine.playReveal(5)" class="btn-tactile w-full py-2.5 rounded-xl glass border border-amber-400/30 text-xs font-semibold text-amber-200">
+        Tester un son cristallin ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: Booster Opening Experience -->
+  <div id="pack-modal" class="hidden fixed inset-0 z-50 bg-[#05060a]/96 backdrop-blur-xl flex flex-col items-center justify-center p-4 overflow-hidden">
+    <button id="pack-close-btn" onclick="closePackModal()" class="hidden absolute top-4 right-4 z-30 w-10 h-10 rounded-full glass flex items-center justify-center text-slate-300 hover:text-white">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="pack-flash" class="hidden absolute inset-0 bg-gradient-radial from-white via-amber-200 to-transparent pointer-events-none z-20"></div>
+    <div id="pack-particles" class="absolute inset-0 pointer-events-none z-20 overflow-hidden"></div>
+    <div id="pack-stage" class="relative z-10 w-full max-w-md flex flex-col items-center justify-center"></div>
+  </div>
+
+  <!-- MODAL: Probability Rates -->
+  <div id="rates-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeRatesModal()">
+    <div class="w-full max-w-sm rounded-3xl glass-gold p-5 animate-fade-up">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 id="rates-title" class="font-display text-base font-bold text-gold-gradient">Probabilités</h3>
+          <p class="text-[11px] text-slate-400">Tirage transparent & garanti</p>
+        </div>
+        <button onclick="closeRatesModal()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400">✕</button>
+      </div>
+      <div id="rates-list" class="space-y-2"></div>
+      <p class="text-[10px] text-slate-500 mt-4 leading-relaxed text-center">
+        100% gratuit. Les boosters s'obtiennent via la progression, les missions et les récompenses quotidiennes.
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL: Full-Screen Luxury Card Inspector -->
+  <div id="inspector-modal" class="hidden fixed inset-0 z-[60] bg-[#05060a]/95 backdrop-blur-xl flex flex-col overflow-y-auto no-scrollbar">
+    <div class="sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-[#05060a]/80 backdrop-blur-md border-b border-white/5">
+      <span id="inspector-number" class="font-display text-xs tracking-widest text-amber-300">#001</span>
+      <span id="inspector-rarity-pill" class="px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"></span>
+      <button onclick="closeInspector()" class="w-9 h-9 rounded-full glass flex items-center justify-center text-slate-200 btn-tactile">✕</button>
+    </div>
+    <div id="inspector-body" class="p-5 pb-12 max-w-md w-full mx-auto flex flex-col items-center gap-5"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. AUDIO ENGINE (Web Audio API - 100% original, iOS Safari compatible)
+    // =========================================================================
+    const SOUND_KEY = 'gemstone_sound_settings_v1';
+    const soundSettings = (() => {
+      try {
+        const raw = localStorage.getItem(SOUND_KEY);
+        if (raw) return { enabled: true, volume: 0.7, introEnabled: true, ...JSON.parse(raw) };
+      } catch (e) {}
+      return { enabled: true, volume: 0.7, introEnabled: true };
+    })();
+
+    function saveSoundSettings() {
+      try { localStorage.setItem(SOUND_KEY, JSON.stringify(soundSettings)); } catch (e) {}
+    }
+
+    const SoundEngine = {
+      ctx: null,
+      lastTearTick: 0,
+      lastSlideTick: 0,
+      unlock() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        } catch (e) {}
+      },
+      _gain(level = 0.2) {
+        if (!soundSettings.enabled || soundSettings.volume <= 0 || !this.ctx) return null;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(level * soundSettings.volume, this.ctx.currentTime);
+        g.connect(this.ctx.destination);
+        return g;
+      },
+      playClick() {
+        this.unlock();
+        const g = this._gain(0.12);
+        if (!g) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(620, t);
+        osc.frequency.exponentialRampToValueAtTime(420, t + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+        osc.connect(g);
+        osc.start(t);
+        osc.stop(t + 0.06);
+      },
+      playTearTick(progress) {
+        const now = performance.now();
+        if (now - this.lastTearTick < 55) return;
+        this.lastTearTick = now;
+        this.unlock();
+        const g = this._gain(0.08 + progress * 0.06);
+        if (!g) return;
+        const t = this.ctx.currentTime;
+        const bufferSize = Math.floor(this.ctx.sampleRate * 0.035);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400 + progress * 1600, t);
+        noise.connect(filter);
+        filter.connect(g);
+        noise.start(t);
+      },
+      playPackOpenBurst() {
+        this.unlock();
+        const g = this._gain(0.24);
+        if (!g) return;
+        const t = this.ctx.currentTime;
+        const bufferSize = Math.floor(this.ctx.sampleRate * 0.25);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.8);
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(700, t);
+        noise.connect(filter);
+        filter.connect(g);
+        noise.start(t);
+      },
+      playStackAppear() {
+        this.unlock();
+        const g = this._gain(0.16);
+        if (!g) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(220, t);
+        osc.frequency.exponentialRampToValueAtTime(440, t + 0.14);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+        osc.connect(g);
+        osc.start(t);
+        osc.stop(t + 0.18);
+      },
+      playCardSlideTick(dy) {
+        const now = performance.now();
+        if (now - this.lastSlideTick < 75) return;
+        this.lastSlideTick = now;
+        this.unlock();
+        const g = this._gain(0.05);
+        if (!g) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(260 + Math.min(240, Math.abs(dy) * 2), t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+        osc.connect(g);
+        osc.start(t);
+        osc.stop(t + 0.045);
+      },
+      playCardFlip() {
+        this.unlock();
+        const g = this._gain(0.16);
+        if (!g) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320, t);
+        osc.frequency.exponentialRampToValueAtTime(760, t + 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+        osc.connect(g);
+        osc.start(t);
+        osc.stop(t + 0.13);
+      },
+      playReveal(rarityId) {
+        this.unlock();
+        const g = this._gain(Math.min(0.32, 0.12 + rarityId * 0.025));
+        if (!g) return;
+        const t = this.ctx.currentTime;
+        const chords = {
+          1: [523.25],
+          2: [523.25, 659.25],
+          3: [587.33, 739.99, 880],
+          4: [523.25, 659.25, 783.99, 987.77],
+          5: [523.25, 659.25, 783.99, 1046.5, 1318.5],
+          6: [440, 554.37, 659.25, 880, 1108.73, 1318.5],
+          7: [261.63, 392, 523.25, 659.25, 783.99, 1046.5, 1567.98]
+        };
+        const freqs = chords[rarityId] || chords[1];
+        freqs.forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const ng = this.ctx.createGain();
+          osc.type = rarityId >= 5 ? 'triangle' : 'sine';
+          const start = t + idx * (rarityId >= 5 ? 0.065 : 0.05);
+          const dur = rarityId >= 6 ? 1.15 : rarityId >= 4 ? 0.72 : 0.42;
+          osc.frequency.setValueAtTime(f, start);
+          ng.gain.setValueAtTime(0.001, start);
+          ng.gain.linearRampToValueAtTime(0.22, start + 0.02);
+          ng.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(ng);
+          ng.connect(g);
+          osc.start(start);
+          osc.stop(start + dur + 0.03);
+        });
+      },
+      playReward() {
+        this.unlock();
+        this.playReveal(5);
+      }
+    };
+
+    function updateAudioUI() {
+      const icon = document.getElementById('header-sound-icon');
+      if (icon) icon.textContent = soundSettings.enabled && soundSettings.volume > 0 ? '🔊' : '🔇';
+      const btn = document.getElementById('audio-toggle-btn');
+      if (btn) {
+        btn.textContent = soundSettings.enabled ? 'Activé' : 'Désactivé';
+        btn.className = `btn-tactile px-3 py-1 rounded-full text-[11px] font-bold ${soundSettings.enabled ? 'bg-emerald-400 text-[#05060a]' : 'bg-slate-700 text-slate-200'}`;
+      }
+      const introBtn = document.getElementById('intro-toggle-btn');
+      if (introBtn) {
+        introBtn.textContent = soundSettings.introEnabled !== false ? 'Activée' : 'Désactivée';
+        introBtn.className = `btn-tactile px-3 py-1 rounded-full text-[11px] font-bold ${soundSettings.introEnabled !== false ? 'bg-emerald-400 text-[#05060a]' : 'bg-slate-700 text-slate-200'}`;
+      }
+      const slider = document.getElementById('audio-volume-slider');
+      if (slider) slider.value = Math.round(soundSettings.volume * 100);
+      const label = document.getElementById('audio-volume-label');
+      if (label) label.textContent = `${Math.round(soundSettings.volume * 100)}%`;
+    }
+
+    function toggleIntroEnabled() {
+      soundSettings.introEnabled = !(soundSettings.introEnabled !== false);
+      saveSoundSettings();
+      updateAudioUI();
+      SoundEngine.playClick();
+    }
+
+    function openAudioModal() {
+      SoundEngine.playClick();
+      updateAudioUI();
+      document.getElementById('audio-modal').classList.remove('hidden');
+    }
+
+    function closeAudioModal() {
+      SoundEngine.playClick();
+      document.getElementById('audio-modal').classList.add('hidden');
+    }
+
+    function toggleSoundEnabled() {
+      soundSettings.enabled = !soundSettings.enabled;
+      saveSoundSettings();
+      updateAudioUI();
+      if (soundSettings.enabled) SoundEngine.playClick();
+    }
+
+    function setSoundVolume(val) {
+      soundSettings.volume = Math.max(0, Math.min(1, Number(val) / 100));
+      saveSoundSettings();
+      updateAudioUI();
+    }
+
+    // =========================================================================
+    // 2. RARITIES, RANKS & MINERAL DATABASE
+    // =========================================================================
+    const RARITIES = {
+      1: { id: 1, name: 'Commune', color: '#94a3b8', bg: 'rgba(148,163,184,0.16)', border: 'rarity-1', xp: 8 },
+      2: { id: 2, name: 'Inhabituelle', color: '#10b981', bg: 'rgba(16,185,129,0.16)', border: 'rarity-2', xp: 14 },
+      3: { id: 3, name: 'Rare', color: '#3b82f6', bg: 'rgba(59,130,246,0.18)', border: 'rarity-3', xp: 24 },
+      4: { id: 4, name: 'Épique', color: '#a855f7', bg: 'rgba(168,85,247,0.2)', border: 'rarity-4 holo-sweep', xp: 40 },
+      5: { id: 5, name: 'Légendaire', color: '#f5c842', bg: 'rgba(245,200,66,0.2)', border: 'rarity-5 holo-sweep', xp: 68 },
+      6: { id: 6, name: 'Mythique', color: '#ec4899', bg: 'rgba(236,72,153,0.22)', border: 'rarity-6 holo-sweep holo-mythic', xp: 110 },
+      7: { id: 7, name: 'Unique', color: '#fef08a', bg: 'rgba(245,200,66,0.28)', border: 'rarity-7 holo-sweep holo-mythic', xp: 180 }
+    };
+
+    const RANKS = [
+      { level: 1, xp: 0, title: 'Débutant' },
+      { level: 2, xp: 250, title: 'Collectionneur' },
+      { level: 3, xp: 750, title: 'Explorateur' },
+      { level: 4, xp: 1600, title: 'Expert en minéraux' },
+      { level: 5, xp: 3000, title: 'Gemmologue' },
+      { level: 6, xp: 5200, title: 'Maître Gemmologue' },
+      { level: 7, xp: 8500, title: 'Légende des Minéraux' }
+    ];
+
+    const REGIONS = [
+      { id: 'brazil', name: 'Brésil', x: 205, y: 215, color: '#10b981', desc: 'Minas Gerais et Rio Grande do Sul regorgent de géodes d’améthyste, de tourmalines et de béryls.' },
+      { id: 'colombia', name: 'Colombie', x: 185, y: 175, color: '#059669', desc: 'Berceau mondial des émeraudes les plus pures, extraites notamment à Muzo et Chivor.' },
+      { id: 'africa', name: 'Afrique Australe', x: 318, y: 225, color: '#f5c842', desc: 'Terre légendaire du diamant, de la tanzanite, de la malachite et de la fluorine.' },
+      { id: 'asia', name: 'Asie du Sud-Est', x: 445, y: 145, color: '#ef4444', desc: 'Le Sri Lanka, le Myanmar et la Thaïlande fournissent les plus beaux rubis et saphirs.' },
+      { id: 'europe', name: 'Europe & Alpes', x: 302, y: 92, color: '#3b82f6', desc: 'Alpes, Oural et Scandinavie offrent quartz fumé, pyrite, grenats et feldspaths irisés.' },
+      { id: 'oceania', name: 'Australie', x: 498, y: 242, color: '#a855f7', desc: 'Célèbre pour ses opales nobles aux jeux de couleurs uniques à Lightning Ridge et Coober Pedy.' }
+    ];
+
+    const COLLECTIONS_META = [
+      { id: 'quartz', name: 'Les Quartz', icon: '◈', color: '#a855f7', rewardPack: 'crystals', rewardLabel: 'Pack Cristaux' },
+      { id: 'beryl', name: 'Les Béryls', icon: '◆', color: '#10b981', rewardPack: 'precious', rewardLabel: 'Pack Pierres Précieuses' },
+      { id: 'corundum', name: 'Les Corindons', icon: '❖', color: '#3b82f6', rewardPack: 'rare', rewardLabel: 'Pack Rare' },
+      { id: 'tourmaline', name: 'Les Tourmalines', icon: '✦', color: '#ec4899', rewardPack: 'precious', rewardLabel: 'Pack Pierres Précieuses' },
+      { id: 'fluorescent', name: 'Minéraux Fluorescents', icon: '✧', color: '#22d3ee', rewardPack: 'mystery', rewardLabel: 'Pack Mystère' },
+      { id: 'precious', name: 'Pierres Précieuses', icon: '♛', color: '#f5c842', rewardPack: 'legendary', rewardLabel: 'Pack Légendaire' },
+      { id: 'rare', name: 'Minéraux Rares', icon: '★', color: '#f97316', rewardPack: 'mystery', rewardLabel: 'Pack Mystère' },
+      { id: 'world', name: 'Minéraux du Monde', icon: '◎', color: '#38bdf8', rewardPack: 'geo', rewardLabel: 'Pack Géographique' }
+    ];
+
+    const CARDS = [
+      { id: 'q_rock', number: '#001', commonName: 'Cristal de roche', scientificName: 'Quartz hyalin', category: 'Quartz', rarity: 1, origin: 'Alpes', regionId: 'europe', mohs: 7, formula: 'SiO₂', color: 'Incolore', family: 'Silicates', collections: ['quartz', 'world'], description: 'Variété transparente et pure de quartz, formant des prismes hexagonaux terminés par des pyramides.', anecdote: 'Les anciens Grecs pensaient qu’il s’agissait de glace éternelle.', localities: 'Brésil, Alpes françaises, Madagascar' },
+      { id: 'q_rose', number: '#002', commonName: 'Quartz rose', scientificName: 'Quartz α', category: 'Quartz', rarity: 1, origin: 'Brésil', regionId: 'brazil', mohs: 7, formula: 'SiO₂', color: 'Rose pâle', family: 'Silicates', collections: ['quartz', 'world'], description: 'Quartz massif coloré par des traces microscopiques de titane, fer ou manganèse.', anecdote: 'Rarement trouvé en cristaux bien formés.', localities: 'Minas Gerais, Namibie, Dakota du Sud' },
+      { id: 'q_smoky', number: '#003', commonName: 'Quartz fumé', scientificName: 'Quartz morion', category: 'Quartz', rarity: 1, origin: 'Suisse', regionId: 'europe', mohs: 7, formula: 'SiO₂', color: 'Brun fumé', family: 'Silicates', collections: ['quartz', 'world'], description: 'Sa teinte brune provient de l’irradiation naturelle de traces d’aluminium.', anecdote: 'C’est la pierre nationale de l’Écosse.', localities: 'Alpes suisses, Brésil, Écosse' },
+      { id: 'pyrite', number: '#004', commonName: 'Pyrite', scientificName: 'Disulfure de fer', category: 'Sulfure', rarity: 1, origin: 'Espagne', regionId: 'europe', mohs: 6.5, formula: 'FeS₂', color: 'Or pâle métallique', family: 'Sulfures', collections: ['world'], description: 'Célèbre pour ses cristaux cubiques parfaits à l’éclat métallique doré.', anecdote: 'Surnommée « l’or des fous » durant les ruées vers l’or.', localities: 'Navajún (Espagne), Pérou, Italie' },
+      { id: 'calcite', number: '#005', commonName: 'Calcite', scientificName: 'Carbonate de calcium', category: 'Carbonate', rarity: 1, origin: 'Islande', regionId: 'europe', mohs: 3, formula: 'CaCO₃', color: 'Incolore / Blanc', family: 'Carbonates', collections: ['fluorescent', 'world'], description: 'Minéral très répandu présentant une forte biréfringence optique.', anecdote: 'Le spath d’Islande dédouble l’image des objets placés dessous.', localities: 'Islande, Mexique, États-Unis' },
+      { id: 'obsidian', number: '#006', commonName: 'Obsidienne', scientificName: 'Verre volcanique', category: 'Roche vitreuse', rarity: 1, origin: 'Mexique', regionId: 'colombia', mohs: 5.5, formula: 'SiO₂ (amorphe)', color: 'Noir intense', family: 'Silicates', collections: ['world'], description: 'Roche volcanique vitreuse formée par le refroidissement très rapide de lave riche en silice.', anecdote: 'Ses arêtes sont plus tranchantes que l’acier chirurgical.', localities: 'Mexique, Islande, Arménie' },
+      { id: 'q_amethyst', number: '#007', commonName: 'Améthyste', scientificName: 'Quartz violet', category: 'Quartz', rarity: 2, origin: 'Brésil', regionId: 'brazil', mohs: 7, formula: 'SiO₂', color: 'Violet', family: 'Silicates', collections: ['quartz', 'world'], description: 'Quartz coloré par des ions ferriques soumis à une irradiation naturelle.', anecdote: 'Son nom grec signifie « qui protège de l’ivresse ».', localities: 'Brésil, Uruguay, Zambie' },
+      { id: 'q_citrine', number: '#008', commonName: 'Citrine', scientificName: 'Quartz jaune', category: 'Quartz', rarity: 2, origin: 'Brésil', regionId: 'brazil', mohs: 7, formula: 'SiO₂', color: 'Jaune doré', family: 'Silicates', collections: ['quartz', 'world'], description: 'Variété jaune à orangée de quartz, appréciée pour sa luminosité solaire.', anecdote: 'La citrine naturelle est beaucoup plus rare que celle obtenue par chauffe.', localities: 'Brésil, Madagascar, Russie' },
+      { id: 'malachite', number: '#009', commonName: 'Malachite', scientificName: 'Carbonate de cuivre', category: 'Carbonate', rarity: 2, origin: 'RD Congo', regionId: 'africa', mohs: 3.5, formula: 'Cu₂CO₃(OH)₂', color: 'Vert rubané', family: 'Carbonates', collections: ['world'], description: 'Minéral secondaire du cuivre reconnaissable à ses bandes vertes concentriques.', anecdote: 'Utilisée dès l’Égypte antique comme pigment pour les fresques.', localities: 'Katanga (RDC), Oural, Namibie' },
+      { id: 'fluorite', number: '#010', commonName: 'Fluorine', scientificName: 'Fluorure de calcium', category: 'Halogénure', rarity: 2, origin: 'France', regionId: 'europe', mohs: 4, formula: 'CaF₂', color: 'Violet / Vert / Bleu', family: 'Halogénures', collections: ['fluorescent', 'world'], description: 'Cristallise en cubes spectaculaires aux teintes variées et souvent zonées.', anecdote: 'C’est elle qui a donné son nom au phénomène de fluorescence.', localities: 'France, Chine, Royaume-Uni' },
+      { id: 'lapis', number: '#011', commonName: 'Lapis-lazuli', scientificName: 'Roche à lazurite', category: 'Roche métamorphique', rarity: 2, origin: 'Afghanistan', regionId: 'asia', mohs: 5.5, formula: 'Na₃Ca(Al₃Si₃O₁₂)S', color: 'Bleu outremer', family: 'Silicates', collections: ['world'], description: 'Roche bleue intense constellée de minuscules inclusions dorées de pyrite.', anecdote: 'Broyé, il donnait le pigment bleu outremer des peintres de la Renaissance.', localities: 'Badakhshan (Afghanistan), Chili' },
+      { id: 'garnet', number: '#012', commonName: 'Grenat almandin', scientificName: 'Silicate de fer et d’aluminium', category: 'Grenat', rarity: 2, origin: 'Inde', regionId: 'asia', mohs: 7.5, formula: 'Fe₃Al₂(SiO₄)₃', color: 'Rouge bordeaux', family: 'Silicates', collections: ['world'], description: 'Cristal dodécaédrique rouge profond formé dans les roches métamorphiques.', anecdote: 'Les voyageurs antiques en portaient pour s’éclairer la nuit.', localities: 'Inde, Madagascar, Autriche' },
+      { id: 'turquoise', number: '#013', commonName: 'Turquoise', scientificName: 'Phosphate hydraté', category: 'Phosphate', rarity: 2, origin: 'Iran', regionId: 'asia', mohs: 5.5, formula: 'CuAl₆(PO₄)₄(OH)₈·4H₂O', color: 'Bleu-vert céleste', family: 'Phosphates', collections: ['world'], description: 'Gemme opaque bleu ciel veined d’une matrice sombre de limonite.', anecdote: 'Son nom vient du français « pierre turque ».', localities: 'Iran (Nishapur), États-Unis, Sinaï' },
+      { id: 'peridot', number: '#014', commonName: 'Péridot', scientificName: 'Olivine gemme', category: 'Silicate', rarity: 3, origin: 'Égypte', regionId: 'africa', mohs: 6.5, formula: '(Mg,Fe)₂SiO₄', color: 'Vert olive', family: 'Silicates', collections: ['world'], description: 'Variété gemme d’olivine issue du manteau terrestre supérieur.', anecdote: 'Des cristaux de péridot ont été découverts dans des météorites.', localities: 'Île de Zabargad, Arizona, Pakistan' },
+      { id: 'b_aqua', number: '#015', commonName: 'Aigue-marine', scientificName: 'Béryllium bleu', category: 'Béryl', rarity: 3, origin: 'Brésil', regionId: 'brazil', mohs: 7.5, formula: 'Be₃Al₂Si₆O₁₈', color: 'Bleu lagon', family: 'Silicates', collections: ['beryl', 'world'], description: 'Variété bleu clair à bleu-vert de béryl, colorée par des traces de fer.', anecdote: 'Considérée autrefois comme le trésor porte-bonheur des marins.', localities: 'Brésil, Nigeria, Pakistan' },
+      { id: 'b_morganite', number: '#016', commonName: 'Morganite', scientificName: 'Béryl rose', category: 'Béryl', rarity: 3, origin: 'Brésil', regionId: 'brazil', mohs: 7.5, formula: 'Be₃Al₂Si₆O₁₈', color: 'Rose pêche', family: 'Silicates', collections: ['beryl', 'world'], description: 'Béryl rose délicat coloré par des ions manganèse.', anecdote: 'Nommée en hommage au banquier et collectionneur J.P. Morgan.', localities: 'Minas Gerais, Madagascar, Afghanistan' },
+      { id: 't_schorl', number: '#017', commonName: 'Tourmaline noire', scientificName: 'Schorl', category: 'Tourmaline', rarity: 3, origin: 'Brésil', regionId: 'brazil', mohs: 7, formula: 'NaFe²⁺₃Al₆(BO₃)₃Si₆O₁₈(OH)₄', color: 'Noir profond', family: 'Silicates', collections: ['tourmaline', 'world'], description: 'Tourmaline ferrifère très développée en prismes striés verticalement.', anecdote: 'Elle possède des propriétés pyroélectriques et piézoélectriques.', localities: 'Brésil, Namibie, Pakistan' },
+      { id: 'topaz', number: '#018', commonName: 'Topaze impériale', scientificName: 'Topaze dorée', category: 'Silicate', rarity: 3, origin: 'Brésil', regionId: 'brazil', mohs: 8, formula: 'Al₂SiO₄(F,OH)₂', color: 'Orange doré', family: 'Silicates', collections: ['precious', 'world'], description: 'Variété la plus recherchée de topaze, d’un jaune orangé aux reflets rosés.', anecdote: 'Ouro Preto au Brésil est le principal gisement mondial.', localities: 'Ouro Preto (Brésil), Russie' },
+      { id: 'labradorite', number: '#019', commonName: 'Labradorite', scientificName: 'Feldspath plagioclase', category: 'Feldspath', rarity: 3, origin: 'Madagascar', regionId: 'africa', mohs: 6.5, formula: '(Ca,Na)(Al,Si)₄O₈', color: 'Gris à reflets bleus', family: 'Silicates', collections: ['world'], description: 'Feldspath célèbre pour son phénomène d’iridescence métallique appelé labradorescence.', anecdote: 'Une légende inuit raconte qu’elle renferme les aurores boréales.', localities: 'Labrador (Canada), Madagascar, Finlande' },
+      { id: 'b_heliodor', number: '#020', commonName: 'Héliodore', scientificName: 'Béryl doré', category: 'Béryl', rarity: 3, origin: 'Namibie', regionId: 'africa', mohs: 7.5, formula: 'Be₃Al₂Si₆O₁₈', color: 'Jaune soleil', family: 'Silicates', collections: ['beryl', 'world'], description: 'Béryl jaune vif à verdâtre dont le nom signifie « don du soleil ».', anecdote: 'Découvert pour la première fois en Namibie en 1910.', localities: 'Namibie, Ukraine, Brésil' },
+      { id: 'selenite', number: '#021', commonName: 'Sélénite', scientificName: 'Gypse fibreux', category: 'Sulfate', rarity: 3, origin: 'Mexique', regionId: 'colombia', mohs: 2, formula: 'CaSO₄·2H₂O', color: 'Blanc nacré', family: 'Sulfates', collections: ['fluorescent', 'world'], description: 'Variété cristalline transparente et soyeuse du gypse.', anecdote: 'Les cristaux géants de Naica au Mexique dépassent 11 mètres.', localities: 'Mexique, Maroc, États-Unis' },
+      { id: 'b_emerald', number: '#022', commonName: 'Émeraude', scientificName: 'Béryl chromifère', category: 'Béryl', rarity: 4, origin: 'Colombie', regionId: 'colombia', mohs: 7.5, formula: 'Be₃Al₂Si₆O₁₈', color: 'Vert profond', family: 'Silicates', collections: ['beryl', 'precious', 'world'], description: 'Pierre précieuse verte colorée par des traces de chrome et de vanadium.', anecdote: 'Ses inclusions naturelles sont poétiquement appelées « jardin ».', localities: 'Muzo (Colombie), Zambie, Brésil' },
+      { id: 't_rubellite', number: '#023', commonName: 'Rubellite', scientificName: 'Tourmaline rose-rouge', category: 'Tourmaline', rarity: 4, origin: 'Brésil', regionId: 'brazil', mohs: 7.5, formula: 'Na(Li₁.₅Al₁.₅)Al₆(BO₃)₃Si₆O₁₈(OH)₄', color: 'Framboise intense', family: 'Silicates', collections: ['tourmaline', 'precious', 'world'], description: 'Tourmaline elbaïte rouge-rose qui conserve son éclat sous tout éclairage.', anecdote: 'Certaines rubellites ont longtemps été confondues avec des rubis.', localities: 'Brésil, Nigeria, Russie' },
+      { id: 't_watermelon', number: '#024', commonName: 'Tourmaline pastèque', scientificName: 'Elbaïte bicolore', category: 'Tourmaline', rarity: 4, origin: 'Brésil', regionId: 'brazil', mohs: 7.5, formula: 'Na(Li,Al)₃Al₆(BO₃)₃Si₆O₁₈(OH)₄', color: 'Rose et vert', family: 'Silicates', collections: ['tourmaline', 'rare', 'world'], description: 'Cristal zoné présentant un cœur rose entouré d’une bordure verte.', anecdote: 'Sa coloration change au cours de la croissance du cristal.', localities: 'Minas Gerais (Brésil), Maine (USA)' },
+      { id: 'opal', number: '#025', commonName: 'Opale noble', scientificName: 'Silice hydratée', category: 'Minéraloïde', rarity: 4, origin: 'Australie', regionId: 'oceania', mohs: 6, formula: 'SiO₂·nH₂O', color: 'Multicolore irisé', family: 'Silicates', collections: ['rare', 'precious', 'world'], description: 'Composée de sphères de silice microscopiques diffractant la lumière en arcs-en-ciel.', anecdote: 'Aucune opale ne présente exactement le même jeu de couleurs.', localities: 'Lightning Ridge (Australie), Éthiopie' },
+      { id: 'c_sapphire', number: '#026', commonName: 'Saphir bleu', scientificName: 'Corindon bleu', category: 'Corindon', rarity: 4, origin: 'Sri Lanka', regionId: 'asia', mohs: 9, formula: 'Al₂O₃', color: 'Bleu royal', family: 'Oxydes', collections: ['corundum', 'precious', 'world'], description: 'Variété gemme bleue du corindon, colorée par le fer et le titane.', anecdote: 'C’est le deuxième minéral naturel le plus dur après le diamant.', localities: 'Sri Lanka, Cachemire, Madagascar' },
+      { id: 't_indicolite', number: '#027', commonName: 'Indicolite', scientificName: 'Tourmaline bleue', category: 'Tourmaline', rarity: 4, origin: 'Brésil', regionId: 'brazil', mohs: 7.5, formula: 'Na(Li,Al)₃Al₆(BO₃)₃Si₆O₁₈(OH)₄', color: 'Bleu indigo', family: 'Silicates', collections: ['tourmaline', 'rare', 'world'], description: 'Tourmaline bleue rare dont les teintes rappellent les abysses océaniques.', anecdote: 'Extrêmement prisée des collectionneurs de pierres de taille.', localities: 'Brésil, Afghanistan, Namibie' },
+      { id: 'c_ruby', number: '#028', commonName: 'Rubis', scientificName: 'Corindon rouge', category: 'Corindon', rarity: 5, origin: 'Myanmar', regionId: 'asia', mohs: 9, formula: 'Al₂O₃', color: 'Rouge sang de pigeon', family: 'Oxydes', collections: ['corundum', 'precious', 'fluorescent', 'world'], description: 'Corindon rouge intense coloré par le chrome, très fluorescent sous UV.', anecdote: 'Son nom vient du latin « rubeus » signifiant rouge.', localities: 'Mogok (Myanmar), Mozambique, Thaïlande' },
+      { id: 'tanzanite', number: '#029', commonName: 'Tanzanite', scientificName: 'Zoïsite bleue', category: 'Silicate', rarity: 5, origin: 'Tanzanie', regionId: 'africa', mohs: 6.5, formula: 'Ca₂Al₃(SiO₄)(Si₂O₇)O(OH)', color: 'Bleu-violet trichroïque', family: 'Silicates', collections: ['rare', 'precious', 'world'], description: 'Variété gemme bleue à violette de zoïsite, unique au monde.', anecdote: 'On ne la trouve qu’au pied du mont Kilimandjaro en Tanzanie.', localities: 'Merelani Hills (Tanzanie)' },
+      { id: 'c_padparadscha', number: '#030', commonName: 'Saphir Padparadscha', scientificName: 'Corindon rose-orange', category: 'Corindon', rarity: 5, origin: 'Sri Lanka', regionId: 'asia', mohs: 9, formula: 'Al₂O₃', color: 'Lotus rose-orangé', family: 'Oxydes', collections: ['corundum', 'precious', 'rare', 'world'], description: 'Variété rare de saphir mêlant rose délicat et orange saumoné.', anecdote: 'Son nom évoque la fleur de lotus en langue cinghalaise.', localities: 'Sri Lanka, Madagascar' },
+      { id: 'diamond', number: '#031', commonName: 'Diamant', scientificName: 'Carbone cristallin', category: 'Élément natif', rarity: 5, origin: 'Afrique du Sud', regionId: 'africa', mohs: 10, formula: 'C', color: 'Incolore adamantin', family: 'Éléments natifs', collections: ['precious', 'fluorescent', 'world'], description: 'Cristal de carbone pur formé sous des pressions extrêmes dans le manteau terrestre.', anecdote: 'Minéral naturel le plus dur connu (10 sur l’échelle de Mohs).', localities: 'Afrique du Sud, Botswana, Yakoutie' },
+      { id: 'alexandrite', number: '#032', commonName: 'Alexandrite', scientificName: 'Chrysobéryl chromifère', category: 'Oxyde', rarity: 6, origin: 'Russie', regionId: 'europe', mohs: 8.5, formula: 'BeAl₂O₄', color: 'Vert / Rouge changeant', family: 'Oxydes', collections: ['rare', 'precious', 'world'], description: 'Célèbre pour son changement de couleur : vert le jour, rouge framboise le soir.', anecdote: 'Découverte dans l’Oural le jour de l’anniversaire du tsar Alexandre II.', localities: 'Oural (Russie), Brésil, Sri Lanka' },
+      { id: 't_paraiba', number: '#033', commonName: 'Tourmaline Paraíba', scientificName: 'Elbaïte cuprifère', category: 'Tourmaline', rarity: 6, origin: 'Brésil', regionId: 'brazil', mohs: 7.5, formula: 'Na(Li,Al)₃Al₆(BO₃)₃Si₆O₁₈(OH)₄', color: 'Bleu néon électrique', family: 'Silicates', collections: ['tourmaline', 'rare', 'precious', 'world'], description: 'Tourmaline au bleu-vert néon incandescent dû à des traces de cuivre.', anecdote: 'Découverte en 1989 dans l’État de Paraíba au Brésil.', localities: 'Paraíba (Brésil), Mozambique, Nigeria' },
+      { id: 'benitoite', number: '#034', commonName: 'Bénitoïte', scientificName: 'Silicate de baryum et titane', category: 'Cyclosilicate', rarity: 6, origin: 'Californie', regionId: 'colombia', mohs: 6.5, formula: 'BaTiSi₃O₉', color: 'Bleu saphir intense', family: 'Silicates', collections: ['rare', 'fluorescent', 'world'], description: 'Gemme bleue extrêmement rare qui émet une fluorescence bleu vif sous UV.', anecdote: 'La pierre officielle de l’État de Californie.', localities: 'Comté de San Benito (Californie)' },
+      { id: 'b_bixbite', number: '#035', commonName: 'Béryl rouge', scientificName: 'Bixbite', category: 'Béryl', rarity: 6, origin: 'Utah', regionId: 'colombia', mohs: 7.5, formula: 'Be₃Al₂Si₆O₁₈', color: 'Rouge framboise', family: 'Silicates', collections: ['beryl', 'rare', 'world'], description: 'Variété de béryl rouge rarissime colorée par le manganèse.', anecdote: 'On estime qu’elle est 1 000 fois plus rare que l’or.', localities: 'Montagnes Wah Wah (Utah, USA)' },
+      { id: 'opal_black', number: '#036', commonName: 'Opale noire', scientificName: 'Opale précieuse sombre', category: 'Minéraloïde', rarity: 6, origin: 'Australie', regionId: 'oceania', mohs: 6, formula: 'SiO₂·nH₂O', color: 'Noir à feux néon', family: 'Silicates', collections: ['rare', 'precious', 'world'], description: 'La plus précieuse des opales, dont le fond noir intensifie les éclairs colorés.', anecdote: 'Lightning Ridge en Australie produit la quasi-totalité des spécimens.', localities: 'Lightning Ridge (Australie)' },
+      { id: 'painite', number: '#037', commonName: 'Painite', scientificName: 'Borate de calcium et zirconium', category: 'Borate', rarity: 7, origin: 'Myanmar', regionId: 'asia', mohs: 8, formula: 'CaZrAl₉O₁₅(BO₃)', color: 'Brun-rouge grenat', family: 'Borates', collections: ['rare', 'world'], description: 'L’un des minéraux les plus rares au monde, longtemps connu à seulement quelques cristaux.', anecdote: 'Identifiée pour la première fois en 1957 par le gemmologue Arthur Pain.', localities: 'Mogok (Myanmar)' },
+      { id: 'diamond_pink', number: '#038', commonName: 'Diamant rose', scientificName: 'Diamant fantaisie rose', category: 'Élément natif', rarity: 7, origin: 'Australie', regionId: 'oceania', mohs: 10, formula: 'C', color: 'Rose intense', family: 'Éléments natifs', collections: ['precious', 'rare', 'world'], description: 'Diamant exceptionnel dont la couleur provient d’une déformation de son réseau cristallin.', anecdote: 'Les plus beaux spécimens provenaient de la mine d’Argyle, fermée en 2020.', localities: 'Argyle (Australie), Afrique du Sud' }
+    ];
+
+    const MINERAL_PHOTOS = {
+      q_rock: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Quartz%2C_Tibet.jpg/480px-Quartz%2C_Tibet.jpg',
+      q_rose: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Rose_Quartz_from_Madagascar.jpg/480px-Rose_Quartz_from_Madagascar.jpg',
+      q_smoky: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Smoky_quartz_from_Switzerland.jpg/480px-Smoky_quartz_from_Switzerland.jpg',
+      pyrite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Pyrite_from_Ampliaci%C3%B3n_a_Victoria_Mine%2C_Navaj%C3%BAn%2C_La_Rioja%2C_Spain_2.jpg/480px-Pyrite_from_Ampliaci%C3%B3n_a_Victoria_Mine%2C_Navaj%C3%BAn%2C_La_Rioja%2C_Spain_2.jpg',
+      calcite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Iceland_spar.jpg/480px-Iceland_spar.jpg',
+      obsidian: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/ObsidianOregon.jpg/480px-ObsidianOregon.jpg',
+      q_amethyst: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Amethyst._Magaliesburg%2C_South_Africa.jpg/480px-Amethyst._Magaliesburg%2C_South_Africa.jpg',
+      q_citrine: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Citrine_crystal.jpg/480px-Citrine_crystal.jpg',
+      malachite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Malachite%2C_Zaire.jpg/480px-Malachite%2C_Zaire.jpg',
+      fluorite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Fluorite-178029.jpg/480px-Fluorite-178029.jpg',
+      lapis: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Lapis_lazuli_block.jpg/480px-Lapis_lazuli_block.jpg',
+      garnet: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Almandine-229591.jpg/480px-Almandine-229591.jpg',
+      turquoise: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Turquoise-197126.jpg/480px-Turquoise-197126.jpg',
+      peridot: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Peridot2.jpg/480px-Peridot2.jpg',
+      b_aqua: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Aquamarine-183441.jpg/480px-Aquamarine-183441.jpg',
+      b_morganite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Beryl-Morganite-209349.jpg/480px-Beryl-Morganite-209349.jpg',
+      t_schorl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Schorl-192638.jpg/480px-Schorl-192638.jpg',
+      topaz: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Topaz-162318.jpg/480px-Topaz-162318.jpg',
+      labradorite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Labradorite_polished.jpg/480px-Labradorite_polished.jpg',
+      b_heliodor: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Heliodor-183424.jpg/480px-Heliodor-183424.jpg',
+      selenite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Gypsum-var-Selenite-270182.jpg/480px-Gypsum-var-Selenite-270182.jpg',
+      b_emerald: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Beryl-Emerald-203121.jpg/480px-Beryl-Emerald-203121.jpg',
+      t_rubellite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Elbaite-Rubellite-216719.jpg/480px-Elbaite-Rubellite-216719.jpg',
+      t_watermelon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Elbaite-165229.jpg/480px-Elbaite-165229.jpg',
+      opal: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Opal-180619.jpg/480px-Opal-180619.jpg',
+      c_sapphire: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Sapphire_Gem.jpg/480px-Sapphire_Gem.jpg',
+      t_indicolite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Elbaite-Indicolite-216699.jpg/480px-Elbaite-Indicolite-216699.jpg',
+      c_ruby: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Corundum-Ruby-192919.jpg/480px-Corundum-Ruby-192919.jpg',
+      tanzanite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Zoisite-Tanzanite-214266.jpg/480px-Zoisite-Tanzanite-214266.jpg',
+      c_padparadscha: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Padparadscha_sapphire.jpg/480px-Padparadscha_sapphire.jpg',
+      diamond: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Brillant.png/480px-Brillant.png',
+      alexandrite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Alexandrite_2.jpg/480px-Alexandrite_2.jpg',
+      t_paraiba: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Tourmaline-Paraiba.jpg/480px-Tourmaline-Paraiba.jpg',
+      benitoite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Benitoite-199180.jpg/480px-Benitoite-199180.jpg',
+      b_bixbite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Red_Beryl-216220.jpg/480px-Red_Beryl-216220.jpg',
+      opal_black: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Black_opal_Lightning_Ridge.jpg/480px-Black_opal_Lightning_Ridge.jpg',
+      painite: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Painite-197524.jpg/480px-Painite-197524.jpg',
+      diamond_pink: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Pink_diamond.jpg/480px-Pink_diamond.jpg'
+    };
+
+    const PACKS = [
+      { id: 'discovery', name: 'Pack Découverte', subtitle: 'Idéal pour débuter votre collection', color: '#3b82f6', accent: '#93c5fd', cardsCount: 5, guaranteedMin: 1, rates: { 1: 52, 2: 28, 3: 13, 4: 5, 5: 1.5, 6: 0.4, 7: 0.1 } },
+      { id: 'crystals', name: 'Pack Cristaux', subtitle: 'Riche en quartz et minéraux translucides', color: '#10b981', accent: '#6ee7b7', cardsCount: 5, guaranteedMin: 2, filterPool: c => c.collections.includes('quartz') || c.family === 'Silicates', rates: { 1: 30, 2: 36, 3: 22, 4: 9, 5: 2.3, 6: 0.6, 7: 0.1 } },
+      { id: 'precious', name: 'Pack Pierres Précieuses', subtitle: 'Béryls, corindons et gemmes taillées', color: '#a855f7', accent: '#d8b4fe', cardsCount: 5, guaranteedMin: 3, filterPool: c => c.collections.includes('precious') || c.collections.includes('beryl') || c.collections.includes('corundum'), rates: { 1: 15, 2: 25, 3: 32, 4: 18, 5: 7, 6: 2.4, 7: 0.6 } },
+      { id: 'rare', name: 'Pack Rare', subtitle: 'Chances accrues d’Épiques et Légendaires', color: '#f59e0b', accent: '#fde047', cardsCount: 5, guaranteedMin: 3, rates: { 1: 10, 2: 22, 3: 34, 4: 22, 5: 9, 6: 2.4, 7: 0.6 } },
+      { id: 'legendary', name: 'Pack Légendaire', subtitle: 'Contient une carte Épique ou mieux', color: '#eab308', accent: '#fef08a', cardsCount: 5, guaranteedMin: 4, rates: { 1: 5, 2: 12, 3: 28, 4: 30, 5: 17, 6: 6, 7: 2 } },
+      { id: 'geo', name: 'Pack Géographique', subtitle: 'Spécimens emblématiques du monde', color: '#06b6d4', accent: '#67e8f9', cardsCount: 5, guaranteedMin: 2, rates: { 1: 28, 2: 32, 3: 24, 4: 11, 5: 3.8, 6: 1, 7: 0.2 } },
+      { id: 'mystery', name: 'Pack Mystère', subtitle: 'Fluorescents, rarissimes et surprises', color: '#ec4899', accent: '#f9a8d4', cardsCount: 5, guaranteedMin: 3, filterPool: c => c.collections.includes('rare') || c.collections.includes('fluorescent'), rates: { 1: 12, 2: 20, 3: 26, 4: 22, 5: 13, 6: 5.5, 7: 1.5 } }
+    ];
+
+    const MISSION_TEMPLATES = [
+      { id: 'm_discover_5', title: 'Découvrir 5 nouveaux minéraux', target: 5, xp: 100, rewardPack: 'crystals', rewardLabel: 'Pack Cristaux', progress: s => Object.keys(s.owned).length },
+      { id: 'm_brazil_3', title: 'Obtenir 3 pierres du Brésil', target: 3, xp: 120, rewardPack: 'geo', rewardLabel: 'Pack Géographique', progress: s => CARDS.filter(c => c.regionId === 'brazil' && s.owned[c.id]).length },
+      { id: 'm_fluo_1', title: 'Découvrir une pierre fluorescente', target: 1, xp: 90, rewardPack: 'mystery', rewardLabel: 'Pack Mystère', progress: s => CARDS.filter(c => c.collections.includes('fluorescent') && s.owned[c.id]).length },
+      { id: 'm_open_3', title: 'Ouvrir 3 boosters', target: 3, xp: 110, rewardPack: 'rare', rewardLabel: 'Pack Rare', progress: s => s.packsOpened }
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: 'a_first', icon: '✦', title: 'Premier éclat', desc: 'Découvrir votre première pierre.', xp: 50, check: s => Object.keys(s.owned).length >= 1 },
+      { id: 'a_10', icon: '◈', title: 'Apprenti gemmologue', desc: 'Découvrir 10 espèces différentes.', xp: 120, check: s => Object.keys(s.owned).length >= 10 },
+      { id: 'a_epic', icon: '❖', title: 'Touche épique', desc: 'Obtenir votre première carte Épique.', xp: 150, check: s => CARDS.some(c => c.rarity >= 4 && s.owned[c.id]) },
+      { id: 'a_quartz', icon: '◆', title: 'Maître des Quartz', desc: 'Compléter la collection Les Quartz.', xp: 200, check: s => isCollectionComplete(s, 'quartz') },
+      { id: 'a_mythic', icon: '♛', title: 'Légende vivante', desc: 'Découvrir une pierre Mythique.', xp: 250, check: s => CARDS.some(c => c.rarity >= 6 && s.owned[c.id]) },
+      { id: 'a_packs_5', icon: '★', title: 'Ouvreur passionné', desc: 'Ouvrir 5 boosters.', xp: 100, check: s => s.packsOpened >= 5 }
+    ];
+
+    // =========================================================================
+    // 3. STATE & PERSISTENCE (v2 — One-time clean reset for fresh game)
+    // =========================================================================
+    const SAVE_KEY = 'gemstone_game_save_v2';
+    const FREE_PACK_INTERVAL_MS = 12 * 60 * 60 * 1000; // 12 heures
+    const DEFAULT_STATE = {
+      xp: 0,
+      owned: {},
+      packs: { discovery: 1, crystals: 0, precious: 0, rare: 0, legendary: 0, geo: 0, mystery: 0 },
+      packsOpened: 0,
+      recentPulls: [],
+      claimedMissions: [],
+      claimedCollections: [],
+      unlockedAchievements: [],
+      lastFreePackClaim: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          packs: { ...DEFAULT_STATE.packs, ...(parsed.packs || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let state = loadState();
+    let currentTab = 'home';
+    let albumFilter = 'all';
+    let albumSort = 'number';
+    let albumSearch = '';
+    let selectedRegionId = 'brazil';
+    let isOpeningPack = false;
+
+    function saveState() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. PROGRESSION, 12H FREE PACK & ACHIEVEMENTS HELPERS
+    // =========================================================================
+    function getLevelInfo(xp) {
+      let current = RANKS[0];
+      let next = RANKS[1] || null;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (xp >= RANKS[i].xp) {
+          current = RANKS[i];
+          next = RANKS[i + 1] || null;
+        }
+      }
+      const progress = next ? Math.min(100, Math.round(((xp - current.xp) / (next.xp - current.xp)) * 100)) : 100;
+      return { level: current.level, title: current.title, xp, progress };
+    }
+
+    function getTotalPacksOwned() {
+      return Object.values(state.packs || {}).reduce((sum, n) => sum + Math.max(0, Number(n) || 0), 0);
+    }
+
+    function isCollectionComplete(s, colId) {
+      const items = CARDS.filter(c => c.collections.includes(colId));
+      return items.length > 0 && items.every(c => !!s.owned[c.id]);
+    }
+
+    function getMissionProgress(mission) {
+      return typeof mission.progress === 'function' ? mission.progress(state) : 0;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const borderClass = type === 'gold' ? 'border-amber-400/60 text-amber-200' : 'border-emerald-400/50 text-emerald-100';
+      el.className = `glass px-4 py-2.5 rounded-2xl border ${borderClass} text-xs font-semibold text-center shadow-xl animate-fade-up`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 320);
+      }, 2800);
+    }
+
+    function checkAchievements() {
+      let changed = false;
+      ACHIEVEMENTS.forEach(a => {
+        if (!state.unlockedAchievements.includes(a.id) && a.check(state)) {
+          state.unlockedAchievements.push(a.id);
+          state.xp += Math.round(a.xp * 0.6);
+          changed = true;
+          showToast(`Trophée débloqué : ${a.title} (+${Math.round(a.xp * 0.6)} XP)`, 'gold');
+          SoundEngine.playReward();
+        }
+      });
+      if (changed) saveState();
+    }
+
+    function addXP(amount, reason) {
+      const prevLevel = getLevelInfo(state.xp).level;
+      state.xp += amount;
+      const newInfo = getLevelInfo(state.xp);
+      checkAchievements();
+      saveState();
+      if (newInfo.level > prevLevel) {
+        state.packs.discovery = (state.packs.discovery || 0) + 1;
+        saveState();
+        showToast(`Niveau ${newInfo.level} atteint (${newInfo.title}) ! +1 Pack Découverte`, 'gold');
+        SoundEngine.playReward();
+      } else if (reason) {
+        showToast(`+${amount} XP — ${reason}`);
+      }
+      updateHeaderAndNav();
+    }
+
+    function getFreePackRemainingMs() {
+      if (!state.lastFreePackClaim) return 0;
+      const elapsed = Date.now() - Number(state.lastFreePackClaim);
+      return Math.max(0, FREE_PACK_INTERVAL_MS - elapsed);
+    }
+
+    function formatCountdown(ms) {
+      const totalSec = Math.ceil(ms / 1000);
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function canClaimFreePack() {
+      return getFreePackRemainingMs() <= 0;
+    }
+
+    function claimFreePack() {
+      if (!canClaimFreePack()) return;
+      SoundEngine.playReward();
+      state.lastFreePackClaim = Date.now();
+      const basePool = ['discovery', 'crystals', 'geo'];
+      const chosenId = basePool[Math.floor(Math.random() * basePool.length)];
+      const chosenPack = PACKS.find(p => p.id === chosenId) || PACKS[0];
+      state.packs[chosenId] = (state.packs[chosenId] || 0) + 1;
+      saveState();
+      addXP(20, 'Booster gratuit (12h)');
+      showToast(`Booster gratuit : +1 ${chosenPack.name} !`, 'gold');
+      updateHeaderAndNav();
+      renderCurrentTab();
+    }
+
+    function claimMission(missionId) {
+      const m = MISSION_TEMPLATES.find(x => x.id === missionId);
+      if (!m || state.claimedMissions.includes(missionId)) return;
+      if (getMissionProgress(m) < m.target) return;
+      SoundEngine.playReward();
+      state.claimedMissions.push(missionId);
+      state.packs[m.rewardPack] = (state.packs[m.rewardPack] || 0) + 1;
+      addXP(Math.round(m.xp * 0.65), `Mission : ${m.title}`);
+      showToast(`Récompense : +1 ${m.rewardLabel}`, 'gold');
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // 6. STYLIZED SVG GEMSTONE ILLUSTRATIONS (Zero external photos)
+    // =========================================================================
+    const GEM_PALETTES = {
+      q_rock: ['#ffffff', '#cbd5e1', '#64748b'],
+      q_rose: ['#fbcfe8', '#f472b6', '#be185d'],
+      q_smoky: ['#cbd5e1', '#64748b', '#1e293b'],
+      pyrite: ['#fef08a', '#eab308', '#78350f'],
+      calcite: ['#f8fafc', '#e2e8f0', '#94a3b8'],
+      obsidian: ['#475569', '#1e293b', '#020617'],
+      q_amethyst: ['#e9d5ff', '#a855f7', '#581c87'],
+      q_citrine: ['#fef08a', '#f59e0b', '#b45309'],
+      malachite: ['#6ee7b7', '#10b981', '#064e3b'],
+      fluorite: ['#a5f3fc', '#a855f7', '#0e7490'],
+      lapis: ['#93c5fd', '#1d4ed8', '#1e3a8a'],
+      garnet: ['#fda4af', '#e11d48', '#4c0519'],
+      turquoise: ['#67e8f9', '#06b6d4', '#155e75'],
+      peridot: ['#d9f99d', '#84cc16', '#365314'],
+      b_aqua: ['#cffafe', '#38bdf8', '#0369a1'],
+      b_morganite: ['#ffe4e6', '#fb7185', '#9f1239'],
+      t_schorl: ['#64748b', '#334155', '#0f172a'],
+      topaz: ['#fde68a', '#f97316', '#9a3412'],
+      labradorite: ['#67e8f9', '#6366f1', '#1e293b'],
+      b_heliodor: ['#fef9c3', '#eab308', '#854d0e'],
+      selenite: ['#ffffff', '#e2e8f0', '#cbd5e1'],
+      b_emerald: ['#a7f3d0', '#10b981', '#065f46'],
+      t_rubellite: ['#fecdd3', '#f43f5e', '#881337'],
+      t_watermelon: ['#fb7185', '#34d399', '#065f46'],
+      opal: ['#f0abfc', '#38bdf8', '#fde047'],
+      c_sapphire: ['#93c5fd', '#2563eb', '#1e3a8a'],
+      t_indicolite: ['#7dd3fc', '#0284c7', '#0c4a6e'],
+      c_ruby: ['#fca5a5', '#dc2626', '#7f1d1d'],
+      tanzanite: ['#c4b5fd', '#4f46e5', '#1e1b4b'],
+      c_padparadscha: ['#fed7aa', '#fb7185', '#be123c'],
+      diamond: ['#ffffff', '#e0f2fe', '#94a3b8'],
+      alexandrite: ['#6ee7b7', '#a855f7', '#064e3b'],
+      t_paraiba: ['#a5f3fc', '#06b6d4', '#0284c7'],
+      benitoite: ['#93c5fd', '#1d4ed8', '#312e81'],
+      b_bixbite: ['#fda4af', '#e11d48', '#881337'],
+      opal_black: ['#1e293b', '#06b6d4', '#ec4899'],
+      painite: ['#fdba74', '#b91c1c', '#450a0a'],
+      diamond_pink: ['#fff1f2', '#f472b6', '#be185d']
+    };
+
+    function renderGemSVG(card, size = 96, silhouette = false) {
+      if (silhouette) {
+        return `
+          <div class="flex items-center justify-center rounded-2xl bg-slate-900/90 border border-slate-700/70" style="width:${size}px; height:${size}px;">
+            <span class="font-display text-slate-500 font-bold" style="font-size:${Math.max(16, Math.round(size * 0.32))}px;">?</span>
+          </div>`;
+      }
+
+      const [c1, c2, c3] = GEM_PALETTES[card.id] || ['#fde68a', '#3b82f6', '#1e1b4b'];
+      const r = RARITIES[card.rarity] || RARITIES[1];
+      const radius = size >= 110 ? '20px' : size >= 58 ? '14px' : '10px';
+      const uid = `g_${card.id}_${size}`;
+      const isHex = card.category === 'Béryl' || card.category === 'Quartz';
+      const isCube = card.id === 'pyrite' || card.id === 'fluorite';
+
+      const shapeSvg = isCube
+        ? `<polygon points="50,14 82,32 82,68 50,86 18,68 18,32" fill="url(#${uid})" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+           <polygon points="50,14 82,32 50,50 18,32" fill="rgba(255,255,255,0.34)"/>
+           <polygon points="50,50 82,32 82,68 50,86" fill="rgba(0,0,0,0.22)"/>`
+        : isHex
+        ? `<polygon points="50,8 78,24 78,62 50,92 22,62 22,24" fill="url(#${uid})" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+           <polygon points="50,8 78,24 50,42 22,24" fill="rgba(255,255,255,0.36)"/>
+           <polygon points="50,42 78,24 78,62 50,92" fill="rgba(0,0,0,0.18)"/>
+           <polygon points="50,8 62,38 50,92 38,38" fill="rgba(255,255,255,0.16)"/>`
+        : `<polygon points="50,8 84,36 68,88 32,88 16,36" fill="url(#${uid})" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5"/>
+           <polygon points="50,8 72,36 50,88 28,36" fill="rgba(255,255,255,0.28)"/>
+           <polygon points="16,36 84,36 50,8" fill="rgba(255,255,255,0.2)"/>
+           <polygon points="32,88 50,36 68,88" fill="rgba(0,0,0,0.18)"/>`;
+
+      return `
+        <div class="gem-art-wrap flex-shrink-0" style="width:${size}px; height:${size}px; border-radius:${radius}; border-color:${r.color}40;">
+          <svg width="${Math.round(size * 0.88)}" height="${Math.round(size * 0.88)}" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${c1}"/>
+                <stop offset="50%" stop-color="${c2}"/>
+                <stop offset="100%" stop-color="${c3}"/>
+              </linearGradient>
+            </defs>
+            ${shapeSvg}
+            ${card.rarity >= 4 ? `<circle cx="36" cy="28" r="2.8" fill="#ffffff" opacity="0.9"/><circle cx="64" cy="40" r="1.8" fill="#fef08a" opacity="0.85"/>` : ''}
+          </svg>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION & TAB 1 (HOME) & TAB 2 (BOOSTERS)
+    // =========================================================================
+    function updateHeaderAndNav() {
+      const info = getLevelInfo(state.xp);
+      document.getElementById('header-rank').textContent = `${info.title} • Niv. ${info.level}`;
+      const totalPacks = getTotalPacksOwned();
+      document.getElementById('header-pack-count').textContent = totalPacks;
+      document.getElementById('header-discovered').textContent = `${Object.keys(state.owned).length}/${CARDS.length}`;
+      updateAudioUI();
+
+      const badge = document.getElementById('nav-booster-badge');
+      if (totalPacks > 0) {
+        badge.textContent = totalPacks;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === currentTab);
+      });
+    }
+
+    function switchTab(tab) {
+      SoundEngine.playClick();
+      currentTab = tab;
+      updateHeaderAndNav();
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentTab() {
+      const main = document.getElementById('main-content');
+      if (currentTab === 'home') renderHome(main);
+      else if (currentTab === 'boosters') renderBoosters(main);
+      else if (currentTab === 'album') renderAlbum(main);
+      else if (currentTab === 'explore') renderExplore(main);
+      else if (currentTab === 'collection') renderCollection(main);
+    }
+
+    function renderHome(container) {
+      const info = getLevelInfo(state.xp);
+      const ownedCount = Object.keys(state.owned).length;
+      const pct = Math.round((ownedCount / CARDS.length) * 100);
+      const totalPacks = getTotalPacksOwned();
+      const freeReady = canClaimFreePack();
+      const freeRemainStr = formatCountdown(getFreePackRemainingMs());
+      const recentCards = (state.recentPulls || []).map(id => CARDS.find(c => c.id === id)).filter(c => c && state.owned[c.id]).slice(0, 4);
+
+      container.innerHTML = `
+        <div class="space-y-4 animate-fade-up">
+          <div class="rounded-3xl glass-gold p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-amber-300/80">Rang de Collectionneur</span>
+                <h2 class="font-display text-lg font-bold text-white">${info.title}</h2>
+              </div>
+              <div class="text-right">
+                <span class="font-display text-xl font-bold text-gold-gradient">Niv. ${info.level}</span>
+                <p class="text-[10px] text-slate-400">${info.xp} XP</p>
+              </div>
+            </div>
+            <div class="h-2 rounded-full bg-slate-800/90 overflow-hidden mb-3">
+              <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-300 to-amber-500 transition-all duration-500" style="width:${info.progress}%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+              <div class="rounded-2xl bg-white/[0.03] p-2 border border-white/5">
+                <p class="font-display text-sm font-bold text-white">${ownedCount}/${CARDS.length}</p>
+                <p class="text-[10px] text-slate-400">Découvertes</p>
+              </div>
+              <div class="rounded-2xl bg-white/[0.03] p-2 border border-white/5">
+                <p class="font-display text-sm font-bold text-emerald-300">${pct}%</p>
+                <p class="text-[10px] text-slate-400">Complétion</p>
+              </div>
+              <div class="rounded-2xl bg-white/[0.03] p-2 border border-white/5">
+                <p class="font-display text-sm font-bold text-amber-300">${totalPacks}</p>
+                <p class="text-[10px] text-slate-400">Boosters</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="switchTab('boosters')" class="btn-tactile rounded-2xl p-3.5 bg-gradient-to-br from-amber-400/20 via-amber-500/10 to-transparent border border-amber-400/40 text-left flex flex-col justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Ouverture</span>
+              <div class="mt-2">
+                <p class="font-display text-sm font-bold text-white">Boosters (${totalPacks})</p>
+                <p class="text-[10px] text-slate-300 mt-0.5">Ouvrir un paquet</p>
+              </div>
+            </button>
+
+            <button id="free-pack-btn" onclick="claimFreePack()" ${freeReady ? '' : 'disabled'} class="btn-tactile rounded-2xl p-3.5 glass border ${freeReady ? 'border-emerald-400/50 bg-emerald-500/10' : 'border-white/5 opacity-80'} text-left flex flex-col justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider ${freeReady ? 'text-emerald-300' : 'text-slate-400'}">${freeReady ? 'Disponible' : 'Prochain (12h)'}</span>
+              <div class="mt-2">
+                <p class="font-display text-sm font-bold text-white">Booster Gratuit</p>
+                <p id="free-pack-timer" class="text-[10px] text-slate-300 mt-0.5 font-mono">${freeReady ? 'Récupérer maintenant' : freeRemainStr}</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="rounded-3xl glass p-4 space-y-3 border border-white/5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-sm font-bold tracking-wider text-white">Missions en cours</h3>
+              <span class="text-[10px] text-amber-300 uppercase tracking-wider">Récompenses</span>
+            </div>
+            <div class="space-y-2.5">
+              ${MISSION_TEMPLATES.slice(0, 3).map(m => {
+                const cur = Math.min(m.target, getMissionProgress(m));
+                const done = cur >= m.target;
+                const claimed = state.claimedMissions.includes(m.id);
+                const p = Math.round((cur / m.target) * 100);
+                return `
+                  <div class="rounded-2xl bg-white/[0.025] p-3 border border-white/5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <p class="text-xs font-semibold text-white">${m.title}</p>
+                        <p class="text-[10px] text-slate-400">${m.rewardLabel} • +${m.xp} XP</p>
+                      </div>
+                      ${done && !claimed
+                        ? `<button onclick="claimMission('${m.id}')" class="btn-tactile px-3 py-1 rounded-xl bg-amber-400 text-[#08090e] text-[10px] font-bold">Réclamer</button>`
+                        : claimed
+                          ? `<span class="text-[10px] font-bold text-emerald-400">Validée ✓</span>`
+                          : `<span class="text-xs font-semibold text-slate-300">${cur}/${m.target}</span>`
+                      }
+                    </div>
+                    <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden mt-2">
+                      <div class="h-full rounded-full bg-amber-400 transition-all" style="width:${p}%"></div>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="rounded-3xl glass p-4 border border-white/5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display text-sm font-bold tracking-wider text-white">Dernières pierres</h3>
+              <button onclick="switchTab('album')" class="text-[11px] text-amber-300 font-medium">Voir l’album →</button>
+            </div>
+            ${recentCards.length ? `
+              <div class="grid grid-cols-4 gap-2">
+                ${recentCards.map(c => {
+                  const r = RARITIES[c.rarity];
+                  return `
+                    <button onclick="openInspector('${c.id}')" class="btn-tactile rounded-2xl bg-[#0e111a] p-2 flex flex-col items-center ${r.border}">
+                      ${renderGemSVG(c, 50)}
+                      <p class="text-[9px] font-medium text-white truncate w-full text-center mt-1.5">${c.commonName}</p>
+                    </button>`;
+                }).join('')}
+              </div>
+            ` : `
+              <p class="text-xs text-slate-400 text-center py-4">Ouvrez votre premier booster pour découvrir des minéraux !</p>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function openRatesModal(packId) {
+      SoundEngine.playClick();
+      const pack = PACKS.find(p => p.id === packId);
+      if (!pack) return;
+      document.getElementById('rates-title').textContent = pack.name;
+      document.getElementById('rates-list').innerHTML = Object.values(RARITIES).map(r => {
+        const pct = pack.rates[r.id] || 0;
+        return `
+          <div class="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white/[0.03] border border-white/5">
+            <span class="text-xs font-semibold" style="color:${r.color}">${r.name}</span>
+            <span class="text-xs font-bold text-white">${pct}%</span>
+          </div>`;
+      }).join('');
+      document.getElementById('rates-modal').classList.remove('hidden');
+    }
+
+    function closeRatesModal() {
+      SoundEngine.playClick();
+      document.getElementById('rates-modal').classList.add('hidden');
+    }
+
+    function renderBoosters(container) {
+      container.innerHTML = `
+        <div class="space-y-4 animate-fade-up">
+          <div class="flex items-end justify-between">
+            <div>
+              <h2 class="font-display text-lg font-bold text-gold-gradient">Boosters Minéraux</h2>
+              <p class="text-[11px] text-slate-400">Glissez le haut du paquet pour l’ouvrir</p>
+            </div>
+            <span class="text-xs font-semibold text-amber-300">${getTotalPacksOwned()} disponible(s)</span>
+          </div>
+
+          <div class="space-y-3">
+            ${PACKS.map(pack => {
+              const qty = state.packs[pack.id] || 0;
+              return `
+                <div class="rounded-3xl glass p-4 border border-white/10 flex items-center gap-3.5">
+                  <div class="w-16 h-24 rounded-2xl flex-shrink-0 flex flex-col items-center justify-center relative overflow-hidden border" style="border-color:${pack.accent}; background:linear-gradient(155deg, ${pack.color}66, #0b0d15)">
+                    <svg width="32" height="32" viewBox="0 0 100 100">
+                      <polygon points="50,10 82,40 50,90 18,40" fill="${pack.accent}" opacity="0.9"/>
+                    </svg>
+                    <span class="text-[9px] font-bold text-white mt-1">${pack.cardsCount}c</span>
+                  </div>
+
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="font-display text-sm font-bold text-white truncate">${pack.name}</h3>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${qty > 0 ? 'bg-amber-400/20 text-amber-300' : 'bg-white/5 text-slate-500'}">x${qty}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-0.5 truncate">${pack.subtitle}</p>
+                    <div class="flex items-center gap-2 mt-2.5">
+                      <button onclick="openPack('${pack.id}')" ${qty > 0 ? '' : 'disabled'} class="btn-tactile px-3.5 py-1.5 rounded-xl text-[11px] font-bold ${qty > 0 ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-[#08090e] shadow-lg shadow-amber-500/20' : 'bg-white/5 text-slate-500 cursor-not-allowed'}">
+                        ${qty > 0 ? 'Ouvrir' : 'Épuisé'}
+                      </button>
+                      <button onclick="openRatesModal('${pack.id}')" class="btn-tactile px-2.5 py-1.5 rounded-xl glass text-[10px] text-slate-300 border border-white/10">
+                        Probabilités
+                      </button>
+                    </div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE TACTILE PACK OPENING ENGINE (With Immersive Sound Effects)
+    // =========================================================================
+    function rollRarity(rates) {
+      const r = Math.random() * 100;
+      let acc = 0;
+      for (let i = 1; i <= 7; i++) {
+        acc += (rates[i] || 0);
+        if (r <= acc) return i;
+      }
+      return 1;
+    }
+
+    function generatePackPulls(pack) {
+      const pulls = [];
+      const basePool = pack.filterPool ? CARDS.filter(pack.filterPool) : CARDS;
+      for (let i = 0; i < pack.cardsCount; i++) {
+        let rarity = rollRarity(pack.rates);
+        if (i === pack.cardsCount - 1 && pack.guaranteedMin && rarity < pack.guaranteedMin) {
+          rarity = pack.guaranteedMin;
+        }
+        let candidates = basePool.filter(c => c.rarity === rarity);
+        if (candidates.length === 0) candidates = CARDS.filter(c => c.rarity === rarity);
+        if (candidates.length === 0) candidates = basePool;
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        pulls.push(chosen);
+      }
+      return pulls;
+    }
+
+    let currentPack = null;
+    let currentPulls = [];
+    let currentRevealIndex = 0;
+
+    function openPack(packId) {
+      if (isOpeningPack) return;
+      const pack = PACKS.find(p => p.id === packId);
+      if (!pack || (state.packs[packId] || 0) <= 0) return;
+
+      isOpeningPack = true;
+      SoundEngine.playClick();
+      currentPack = pack;
+      state.packs[packId] = Math.max(0, (state.packs[packId] || 0) - 1);
+      state.packsOpened += 1;
+      saveState();
+      updateHeaderAndNav();
+
+      currentPulls = generatePackPulls(pack).map(card => {
+        const isNew = !state.owned[card.id];
+        state.owned[card.id] = (state.owned[card.id] || 0) + 1;
+        state.recentPulls = [card.id, ...state.recentPulls.filter(id => id !== card.id)].slice(0, 10);
+        return { card, isNew };
+      });
+      currentRevealIndex = 0;
+
+      const gainedXP = currentPulls.reduce(
+        (sum, item) => sum + (item.isNew ? RARITIES[item.card.rarity].xp : Math.round(RARITIES[item.card.rarity].xp * 0.25)),
+        10
+      );
+      addXP(gainedXP, `${pack.name} ouvert`);
+
+      const modal = document.getElementById('pack-modal');
+      document.getElementById('pack-close-btn').classList.remove('hidden');
+      modal.classList.remove('hidden');
+
+      renderSealedPackStep(pack);
+      renderCurrentTab();
+    }
+
+    function renderSealedPackStep(pack) {
+      const stage = document.getElementById('pack-stage');
+      const maxRarity = currentPulls.length ? Math.max(...currentPulls.map(i => i.card.rarity)) : 1;
+      const hintAura = maxRarity >= 6
+        ? '0 0 38px rgba(236,72,153,0.65), 0 0 22px rgba(56,189,248,0.5)'
+        : maxRarity === 5
+        ? '0 0 34px rgba(245,200,66,0.62)'
+        : maxRarity === 4
+        ? '0 0 28px rgba(168,85,247,0.5)'
+        : maxRarity === 3
+        ? '0 0 22px rgba(59,130,246,0.4)'
+        : 'none';
+      const hintLabel = maxRarity >= 5
+        ? '<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 mt-2 animate-pulse">✦ Éclat exceptionnel détecté</p>'
+        : maxRarity >= 3
+        ? '<p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sky-300 mt-2">Reflet mystérieux...</p>'
+        : '';
+
+      stage.innerHTML = `
+        <div class="w-full flex flex-col items-center animate-fade-up">
+          <span class="px-3 py-1 rounded-full glass text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300 mb-3 border border-amber-400/25">
+            ${pack.name} • ${pack.cardsCount} cartes
+          </span>
+
+          <div id="sealed-pack-wrap" class="relative w-[224px] h-[304px] pack-idle-glow touch-lock select-none" style="box-shadow:${hintAura}; border-radius:22px;">
+            <div id="pack-body-layer" class="relative w-full h-full rounded-[22px] overflow-hidden shadow-2xl border-2"
+                 style="border-color:${pack.accent}; background: linear-gradient(145deg, #1b2135 0%, ${pack.color} 48%, #090b12 100%);">
+              <div class="absolute inset-0 holo-sweep pointer-events-none"></div>
+              <div class="absolute inset-[14px] top-[56px] rounded-[14px] border border-white/25 bg-[#08090e]/45 flex flex-col items-center justify-center p-4">
+                <div class="w-24 h-24 rounded-full flex items-center justify-center mb-3" style="background: radial-gradient(circle, ${pack.accent}45, transparent 72%);">
+                  <svg width="68" height="68" viewBox="0 0 100 100">
+                    <polygon points="50,8 84,38 50,92 16,38" fill="${pack.color}" stroke="#ffffff" stroke-width="2" opacity="0.95"/>
+                    <polygon points="50,8 68,38 50,92 32,38" fill="rgba(255,255,255,0.32)"/>
+                    <polygon points="16,38 50,38 50,8" fill="rgba(255,255,255,0.18)"/>
+                  </svg>
+                </div>
+                <p class="font-display text-base font-bold tracking-[0.22em] text-white">GEMSTONE</p>
+                <p class="text-[10px] text-amber-200/90 uppercase tracking-widest mt-1">${pack.cardsCount} Pierres Précieuses</p>
+              </div>
+            </div>
+
+            <div id="pack-tear-strip" class="absolute top-0 left-0 right-0 h-[56px] z-20 cursor-grab active:cursor-grabbing touch-lock">
+              <div id="tear-cap-visual" class="w-full h-full rounded-t-[20px] border-2 border-b-0 flex items-center justify-center relative overflow-hidden"
+                   style="border-color:${pack.accent}; background: linear-gradient(180deg, ${pack.accent} 0%, ${pack.color} 72%, #0d101c 100%); box-shadow: 0 4px 14px rgba(0,0,0,0.45);">
+                <div class="absolute inset-x-0 bottom-0 h-[2px] border-b-2 border-dashed border-white/80"></div>
+                <span class="font-display text-[10px] font-bold tracking-[0.22em] text-[#08090e] drop-shadow-sm">GLISSER ▸▸▸</span>
+                <div id="tear-hint-el" class="tear-hint-arrow absolute left-3 inset-y-0 flex items-center pointer-events-none">
+                  <span class="w-8 h-8 rounded-full bg-white/40 blur-[2px]"></span>
+                </div>
+              </div>
+              <div id="tear-seam-glow" class="absolute bottom-[-2px] left-0 h-[5px] w-0 rounded-full bg-white pointer-events-none"
+                   style="box-shadow: 0 0 14px #fff, 0 0 24px ${pack.accent};"></div>
+              <div id="tear-spark-knob" class="hidden absolute bottom-[-9px] left-0 w-[18px] h-[18px] rounded-full bg-white pointer-events-none"
+                   style="transform: translateX(-50%); box-shadow: 0 0 16px #fff, 0 0 28px #f5c842;"></div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-col items-center gap-1.5 text-center">
+            <p class="text-xs font-semibold text-amber-200 tracking-wide">Inclinez le paquet • Glissez en haut pour ouvrir</p>
+            ${hintLabel}
+            <div class="w-40 h-1.5 rounded-full bg-white/10 overflow-hidden mt-1">
+              <div id="tear-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-amber-300 to-white transition-none"></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      bindSealedPackTilt();
+      bindTearGesture(pack);
+    }
+
+    function bindSealedPackTilt() {
+      const wrap = document.getElementById('sealed-pack-wrap');
+      const body = document.getElementById('pack-body-layer');
+      if (!wrap || !body) return;
+      let tilting = false, startX = 0;
+      body.addEventListener('pointerdown', (e) => {
+        tilting = true;
+        startX = e.clientX;
+        body.setPointerCapture(e.pointerId);
+        wrap.style.transition = '';
+      });
+      body.addEventListener('pointermove', (e) => {
+        if (!tilting) return;
+        const dx = Math.max(-90, Math.min(90, e.clientX - startX));
+        const rotY = (dx / 90) * 22;
+        wrap.style.transform = `perspective(900px) rotateY(${rotY}deg)`;
+      });
+      const reset = () => {
+        if (!tilting) return;
+        tilting = false;
+        wrap.style.transition = 'transform 0.35s ease';
+        wrap.style.transform = 'perspective(900px) rotateY(0deg)';
+      };
+      body.addEventListener('pointerup', reset);
+      body.addEventListener('pointercancel', reset);
+    }
+
+    function bindTearGesture(pack) {
+      const strip = document.getElementById('pack-tear-strip');
+      const cap = document.getElementById('tear-cap-visual');
+      const seam = document.getElementById('tear-seam-glow');
+      const knob = document.getElementById('tear-spark-knob');
+      const bar = document.getElementById('tear-progress-bar');
+      const body = document.getElementById('pack-body-layer');
+      const wrap = document.getElementById('sealed-pack-wrap');
+      const hint = document.getElementById('tear-hint-el');
+      if (!strip) return;
+
+      let dragging = false, startX = 0, progress = 0, torn = false, pointerId = null;
+
+      const applyProgress = (p) => {
+        progress = Math.max(0, Math.min(1, p));
+        const pct = Math.round(progress * 100);
+        seam.style.width = `${pct}%`;
+        bar.style.width = `${pct}%`;
+        knob.style.left = `${pct}%`;
+        cap.style.transform = `translate(${progress * 18}px, ${-progress * 12}px) rotate(${progress * -5}deg)`;
+        cap.style.clipPath = `inset(0 0 0 ${Math.min(progress * 18, 12)}%)`;
+        wrap.style.transform = `rotate(${(progress - 0.5) * 2.5}deg) scale(${1 + progress * 0.03})`;
+      };
+
+      const resetVisuals = () => {
+        cap.style.transition = 'transform 0.3s ease, clip-path 0.3s ease';
+        seam.style.transition = 'width 0.3s ease';
+        bar.style.transition = 'width 0.3s ease';
+        wrap.style.transition = 'transform 0.3s ease';
+        applyProgress(0);
+        knob.classList.add('hidden');
+        if (hint) hint.style.opacity = '1';
+        setTimeout(() => {
+          cap.style.transition = ''; seam.style.transition = ''; bar.style.transition = ''; wrap.style.transition = '';
+        }, 320);
+      };
+
+      const completeTear = () => {
+        if (torn) return;
+        torn = true;
+        dragging = false;
+        SoundEngine.playPackOpenBurst();
+        wrap.classList.remove('pack-idle-glow');
+        cap.classList.add('tear-top-fly');
+        knob.classList.add('hidden');
+        spawnParticles(pack.accent, 34);
+
+        const flash = document.getElementById('pack-flash');
+        flash.classList.remove('hidden');
+        flash.classList.add('animate-flash');
+        setTimeout(() => { flash.classList.add('hidden'); flash.classList.remove('animate-flash'); }, 650);
+
+        setTimeout(() => {
+          body.classList.add('pack-body-exit');
+          setTimeout(() => {
+            SoundEngine.playStackAppear();
+            renderCardStackStep();
+          }, 440);
+        }, 280);
+      };
+
+      strip.addEventListener('pointerdown', (e) => {
+        if (torn) return;
+        SoundEngine.unlock();
+        dragging = true; pointerId = e.pointerId; startX = e.clientX;
+        strip.setPointerCapture(pointerId);
+        cap.style.transition = ''; seam.style.transition = ''; bar.style.transition = ''; wrap.style.transition = '';
+        knob.classList.remove('hidden');
+        if (hint) hint.style.opacity = '0';
+      });
+
+      strip.addEventListener('pointermove', (e) => {
+        if (!dragging || torn || e.pointerId !== pointerId) return;
+        const width = strip.getBoundingClientRect().width || 220;
+        const dx = Math.max(0, e.clientX - startX);
+        const p = dx / (width * 0.78);
+        applyProgress(p);
+        SoundEngine.playTearTick(p);
+        if (p >= 0.96) completeTear();
+      });
+
+      const endGesture = () => {
+        if (!dragging || torn) return;
+        dragging = false;
+        if (progress >= 0.72) completeTear();
+        else resetVisuals();
+      };
+
+      strip.addEventListener('pointerup', endGesture);
+      strip.addEventListener('pointercancel', endGesture);
+    }
+
+    function renderCardStackStep() {
+      const stage = document.getElementById('pack-stage');
+      const total = currentPulls.length;
+      if (currentRevealIndex >= total) {
+        renderPackSummaryStep();
+        return;
+      }
+
+      const remaining = total - currentRevealIndex;
+      const item = currentPulls[currentRevealIndex];
+      const c = item.card;
+      const r = RARITIES[c.rarity];
+      const isLast = currentRevealIndex === total - 1;
+
+      const behindCount = Math.min(3, remaining - 1);
+      let behindCardsHtml = '';
+      for (let i = behindCount; i >= 1; i--) {
+        behindCardsHtml += `
+          <div class="tcg-card-back absolute inset-0 rounded-[26px] pointer-events-none"
+               style="transform: translateY(${i * 9}px) scale(${1 - i * 0.04}); opacity:${1 - i * 0.16}; z-index:${10 - i};">
+          </div>`;
+      }
+
+      stage.innerHTML = `
+        <div class="w-full flex flex-col items-center relative">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="px-3.5 py-1 rounded-full glass border border-amber-400/30 font-display text-xs font-bold tracking-widest text-amber-300">
+              ${currentRevealIndex + 1} / ${total}
+            </span>
+          </div>
+
+          <div id="rarity-fx-layer" class="absolute inset-0 flex items-center justify-center pointer-events-none z-0"></div>
+
+          <div class="relative z-10 tcg-flip-scene touch-lock">
+            ${behindCardsHtml}
+
+            <div id="active-stack-card" class="relative z-20 w-full h-full cursor-grab active:cursor-grabbing touch-lock">
+              <div id="active-flip-inner" class="tcg-flip-inner">
+                <div class="tcg-face tcg-card-back flex flex-col items-center justify-center p-6">
+                  <div class="w-full h-full rounded-[18px] border border-amber-400/35 flex flex-col items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-25" style="background: radial-gradient(circle at 50% 50%, #f5c842, transparent 70%);"></div>
+                    <svg width="86" height="86" viewBox="0 0 100 100" class="mb-3 opacity-90">
+                      <polygon points="50,8 84,38 50,92 16,38" fill="none" stroke="#f5c842" stroke-width="2.2"/>
+                      <polygon points="50,18 72,38 50,80 28,38" fill="rgba(245,200,66,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                      <circle cx="50" cy="48" r="6" fill="#f5c842"/>
+                    </svg>
+                    <p class="font-display text-sm tracking-[0.28em] text-gold-gradient font-bold">GEMSTONE</p>
+                    <p class="text-[9px] text-slate-400 tracking-[0.18em] uppercase mt-1">Édition Prestige</p>
+                  </div>
+                </div>
+
+                <div class="tcg-face bg-gradient-to-br from-[#181e30] via-[#0e111b] to-[#090b12] p-4 flex flex-col items-center justify-between ${r.border}">
+                  <div class="w-full flex items-center justify-between">
+                    <span class="text-[10px] font-display text-slate-300">${c.number}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider"
+                          style="background:${item.isNew ? '#10b981' : 'rgba(255,255,255,0.14)'}; color:${item.isNew ? '#05060a' : '#e2e8f0'}">
+                      ${item.isNew ? 'Nouveau' : 'Doublon'}
+                    </span>
+                  </div>
+
+                  <div class="my-1 flex flex-col items-center">
+                    ${renderGemSVG(c, 148)}
+                  </div>
+
+                  <div class="w-full text-center">
+                    <span class="inline-block px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest mb-1.5"
+                          style="background:${r.bg}; color:${r.color}; border:1px solid ${r.color}70">
+                      ${r.name}
+                    </span>
+                    <h3 class="font-display text-lg font-bold text-white leading-tight">${c.commonName}</h3>
+                    <p class="font-serif-luxury italic text-[11px] text-slate-300 mt-0.5">${c.scientificName}</p>
+                    <div class="mt-2 pt-2 border-t border-white/10 grid grid-cols-2 gap-1 text-[10px] text-slate-300">
+                      <span>Mohs : <strong class="text-emerald-300">${c.mohs}/10</strong></span>
+                      <span class="truncate">${c.origin}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="stack-action-area" class="mt-6 h-[64px] flex flex-col items-center justify-center w-full">
+            <div id="swipe-up-hint" class="flex flex-col items-center gap-1 text-amber-200">
+              <svg class="swipe-up-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M18 15l-6-6-6 6"/>
+              </svg>
+              <span class="text-xs font-medium tracking-wide">Glissez la carte vers le haut</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      bindCardSwipeReveal(c);
+    }
+
+    function triggerRarityEffects(rarityId) {
+      const fx = document.getElementById('rarity-fx-layer');
+      if (!fx) return;
+      const r = RARITIES[rarityId];
+
+      const ring = document.createElement('div');
+      ring.className = `fx-ring fx-r${rarityId}`;
+      fx.appendChild(ring);
+      setTimeout(() => ring.remove(), 1100);
+
+      if (rarityId >= 3) {
+        const count = rarityId === 7 ? 50 : rarityId === 6 ? 42 : rarityId === 5 ? 34 : rarityId === 4 ? 24 : 16;
+        spawnParticles(r.color, count);
+      }
+
+      if (rarityId >= 5) {
+        const flash = document.getElementById('pack-flash');
+        flash.classList.remove('hidden');
+        flash.classList.add('animate-flash');
+        setTimeout(() => { flash.classList.add('hidden'); flash.classList.remove('animate-flash'); }, 620);
+      }
+    }
+
+    function bindCardSwipeReveal(card) {
+      const active = document.getElementById('active-stack-card');
+      const flipInner = document.getElementById('active-flip-inner');
+      const hint = document.getElementById('swipe-up-hint');
+      const nextBtn = document.getElementById('next-card-btn');
+      if (!active || !flipInner) return;
+
+      let dragging = false, revealed = false, startY = 0, startX = 0, dy = 0, pointerId = null;
+
+      const revealCard = () => {
+        if (revealed) return;
+        revealed = true;
+        dragging = false;
+        SoundEngine.playCardFlip();
+        active.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+        active.style.transform = 'translate(0px, -16px) rotate(0deg) scale(1.03)';
+        flipInner.classList.add('is-flipped');
+        setTimeout(() => {
+          triggerRarityEffects(card.rarity);
+          SoundEngine.playReveal(card.rarity);
+        }, 120);
+
+        if (hint) hint.classList.add('hidden');
+        const delayMs = card.rarity >= 5 ? 1600 : 1200;
+        setTimeout(() => {
+          advanceRevealCard();
+        }, delayMs);
+      };
+
+      const snapBack = () => {
+        active.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
+        active.style.transform = 'translate(0px, 0px) rotate(0deg)';
+      };
+
+      active.addEventListener('pointerdown', (e) => {
+        if (revealed) return;
+        SoundEngine.unlock();
+        dragging = true; pointerId = e.pointerId; startY = e.clientY; startX = e.clientX; dy = 0;
+        active.style.transition = '';
+        active.setPointerCapture(pointerId);
+      });
+
+      active.addEventListener('pointermove', (e) => {
+        if (!dragging || revealed || e.pointerId !== pointerId) return;
+        dy = e.clientY - startY;
+        const dx = (e.clientX - startX) * 0.35;
+        const clampedY = Math.min(20, dy);
+        const tilt = (dx / 18) + (Math.min(0, clampedY) / 40);
+        active.style.transform = `translate(${dx}px, ${clampedY}px) rotate(${tilt}deg)`;
+        if (dy < -12) SoundEngine.playCardSlideTick(dy);
+        if (dy < -88) revealCard();
+      });
+
+      const endSwipe = () => {
+        if (!dragging || revealed) return;
+        dragging = false;
+        if (dy < -65) revealCard();
+        else snapBack();
+      };
+
+      active.addEventListener('pointerup', endSwipe);
+      active.addEventListener('pointercancel', endSwipe);
+    }
+
+    function advanceRevealCard() {
+      SoundEngine.playClick();
+      currentRevealIndex += 1;
+      renderCardStackStep();
+    }
+
+    function renderPackSummaryStep() {
+      const stage = document.getElementById('pack-stage');
+      const maxRarity = Math.max(...currentPulls.map(i => i.card.rarity));
+      const newCount = currentPulls.filter(i => i.isNew).length;
+      const canOpenAnother = currentPack && (state.packs[currentPack.id] || 0) > 0;
+      const anyPackLeft = getTotalPacksOwned() > 0;
+
+      stage.innerHTML = `
+        <div class="w-full flex flex-col items-center animate-fade-up max-h-[86dvh] overflow-y-auto no-scrollbar py-2">
+          <p class="font-display text-xs tracking-[0.22em] text-amber-300 uppercase">Récapitulatif</p>
+          <h3 class="font-display text-xl font-bold text-white mt-0.5">${currentPack ? currentPack.name : 'Booster'}</h3>
+          <p class="text-[11px] text-slate-300 mt-1 mb-4">
+            ${newCount} nouvelle${newCount > 1 ? 's' : ''} découverte${newCount > 1 ? 's' : ''} • ${currentPulls.length - newCount} doublon${(currentPulls.length - newCount) > 1 ? 's' : ''}
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-3 w-full">
+            ${currentPulls.map((item, idx) => {
+              const c = item.card;
+              const r = RARITIES[c.rarity];
+              const isHighlight = c.rarity === maxRarity && maxRarity >= 3;
+              return `
+                <button onclick="openInspector('${c.id}')" style="animation-delay:${idx * 70}ms"
+                        class="animate-fade-up btn-tactile relative w-[124px] rounded-2xl bg-[#101420] p-3 flex flex-col items-center ${r.border} ${isHighlight ? 'ring-2 ring-amber-300/70 scale-[1.03]' : ''}">
+                  <span class="absolute -top-2 -right-2 px-1.5 py-0.5 rounded-full text-[8px] font-extrabold uppercase tracking-wider shadow"
+                        style="background:${item.isNew ? '#10b981' : '#334155'}; color:${item.isNew ? '#05060a' : '#e2e8f0'}">
+                    ${item.isNew ? 'Nouveau' : 'Doublon'}
+                  </span>
+                  ${isHighlight ? `<span class="absolute -top-2 left-1.5 px-1.5 py-0.5 rounded-full bg-amber-400 text-[#08090e] text-[8px] font-extrabold uppercase">Top</span>` : ''}
+                  <div class="mb-2">${renderGemSVG(c, 68)}</div>
+                  <p class="text-[11px] font-semibold text-white text-center leading-tight">${c.commonName}</p>
+                  <p class="text-[9px] font-bold uppercase mt-1" style="color:${r.color}">${r.name}</p>
+                </button>`;
+            }).join('')}
+          </div>
+
+          <div class="w-full max-w-[300px] flex flex-col gap-2.5 mt-6">
+            ${canOpenAnother ? `
+              <button onclick="openPack('${currentPack.id}')" class="btn-tactile w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-[#08090e] font-display text-xs font-bold tracking-[0.15em] uppercase shadow-lg shadow-amber-500/25">
+                Ouvrir un autre booster (${state.packs[currentPack.id]})
+              </button>
+            ` : anyPackLeft ? `
+              <button onclick="closePackModal(); switchTab('boosters')" class="btn-tactile w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 text-[#08090e] font-display text-xs font-bold tracking-[0.15em] uppercase shadow-lg shadow-amber-500/25">
+                Voir mes boosters (${getTotalPacksOwned()})
+              </button>
+            ` : ''}
+
+            <button onclick="closePackModal(); switchTab('home')" class="btn-tactile w-full py-3 rounded-2xl glass border border-white/15 text-slate-100 font-display text-xs font-semibold tracking-[0.14em] uppercase">
+              Retour à l’accueil
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function spawnParticles(color = '#f5c842', count = 28) {
+      const box = document.getElementById('pack-particles');
+      box.innerHTML = '';
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const dist = 80 + Math.random() * 190;
+        p.style.left = `${cx}px`;
+        p.style.top = `${cy}px`;
+        p.style.background = i % 2 === 0 ? color : '#ffffff';
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        box.appendChild(p);
+      }
+    }
+
+    function closePackModal() {
+      SoundEngine.playClick();
+      isOpeningPack = false;
+      document.getElementById('pack-modal').classList.add('hidden');
+      updateHeaderAndNav();
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // 9. TAB 3: ALBUM
+    // =========================================================================
+    function renderAlbum(container) {
+      let list = [...CARDS];
+      if (albumFilter === 'owned') list = list.filter(c => state.owned[c.id]);
+      if (albumFilter === 'missing') list = list.filter(c => !state.owned[c.id]);
+      if (albumSearch.trim()) {
+        const q = albumSearch.trim().toLowerCase();
+        list = list.filter(c =>
+          c.commonName.toLowerCase().includes(q) ||
+          c.family.toLowerCase().includes(q) ||
+          c.origin.toLowerCase().includes(q)
+        );
+      }
+
+      if (albumSort === 'rarity') list.sort((a, b) => b.rarity - a.rarity || a.number.localeCompare(b.number));
+      else if (albumSort === 'family') list.sort((a, b) => a.family.localeCompare(b.family));
+      else if (albumSort === 'az') list.sort((a, b) => a.commonName.localeCompare(b.commonName));
+      else list.sort((a, b) => a.number.localeCompare(b.number));
+
+      const ownedCount = Object.keys(state.owned).length;
+      const pct = Math.round((ownedCount / CARDS.length) * 100);
+
+      container.innerHTML = `
+        <div class="space-y-3 animate-fade-up">
+          <div class="flex items-end justify-between">
+            <div>
+              <h2 class="font-display text-lg font-bold text-gold-gradient">Album Minéralogique</h2>
+              <p class="text-[11px] text-slate-400">${ownedCount} sur ${CARDS.length} espèces découvertes (${pct}%)</p>
+            </div>
+          </div>
+
+          <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-emerald-400 via-blue-400 to-amber-400 transition-all" style="width:${pct}%"></div>
+          </div>
+
+          <div class="flex gap-2">
+            <input type="text" value="${albumSearch}" oninput="albumSearch=this.value; renderAlbum(document.getElementById('main-content'))" placeholder="Rechercher une pierre..." class="flex-1 px-3 py-2 rounded-xl glass text-xs text-white placeholder-slate-500 outline-none focus:border-amber-400/50" />
+            <select onchange="SoundEngine.playClick(); albumSort=this.value; renderAlbum(document.getElementById('main-content'))" class="px-2.5 py-2 rounded-xl glass text-xs text-slate-200 outline-none bg-[#121622]">
+              <option value="number" ${albumSort==='number'?'selected':''}>N°</option>
+              <option value="rarity" ${albumSort==='rarity'?'selected':''}>Rareté</option>
+              <option value="family" ${albumSort==='family'?'selected':''}>Famille</option>
+              <option value="az" ${albumSort==='az'?'selected':''}>A-Z</option>
+            </select>
+          </div>
+
+          <div class="flex gap-2">
+            ${[['all','Tout'], ['owned','Découvertes'], ['missing','Manquantes']].map(([k, label]) => `
+              <button onclick="SoundEngine.playClick(); albumFilter='${k}'; renderAlbum(document.getElementById('main-content'))" class="btn-tactile px-3 py-1 rounded-full text-[11px] font-medium ${albumFilter===k ? 'bg-amber-400 text-[#08090e] font-bold' : 'glass text-slate-300'}">
+                ${label}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 pt-1">
+            ${list.map(c => {
+              const isOwned = !!state.owned[c.id];
+              const qty = state.owned[c.id] || 0;
+              const r = RARITIES[c.rarity];
+              if (!isOwned) {
+                return `
+                  <div class="rounded-2xl bg-[#0e111a]/80 border border-white/5 p-2.5 flex flex-col items-center justify-between h-[142px]">
+                    <span class="text-[9px] text-slate-600 self-start">${c.number}</span>
+                    ${renderGemSVG(c, 54, true)}
+                    <p class="text-[9px] text-slate-500 uppercase tracking-wider">Inconnue</p>
+                  </div>`;
+              }
+              return `
+                <button onclick="openInspector('${c.id}')" class="btn-tactile relative rounded-2xl bg-[#121622] p-2.5 flex flex-col items-center justify-between h-[142px] ${r.border}">
+                  <div class="w-full flex items-center justify-between">
+                    <span class="text-[9px] text-slate-400">${c.number}</span>
+                    ${qty > 1 ? `<span class="text-[8px] px-1.5 rounded-full bg-white/10 text-amber-300 font-bold">x${qty}</span>` : ''}
+                  </div>
+                  ${renderGemSVG(c, 62)}
+                  <div class="w-full text-center">
+                    <p class="text-[10px] font-semibold text-white truncate">${c.commonName}</p>
+                    <p class="text-[8px] uppercase font-bold" style="color:${r.color}">${r.name}</p>
+                  </div>
+                </button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. FULL-SCREEN 3D CARD INSPECTOR
+    // =========================================================================
+    function openInspector(cardId) {
+      const c = CARDS.find(x => x.id === cardId);
+      if (!c || !state.owned[cardId]) return;
+      SoundEngine.playClick();
+      const r = RARITIES[c.rarity];
+      const qty = state.owned[c.id] || 1;
+      const mohsPct = Math.round((c.mohs / 10) * 100);
+
+      document.getElementById('inspector-number').textContent = `${c.number} • ${qty} exemplaire${qty>1?'s':''}`;
+      const pill = document.getElementById('inspector-rarity-pill');
+      pill.textContent = r.name;
+      pill.style.background = r.bg;
+      pill.style.color = r.color;
+      pill.style.border = `1px solid ${r.color}80`;
+
+      document.getElementById('inspector-body').innerHTML = `
+        <div class="perspective-1000 w-full max-w-[290px]" id="tilt-wrapper">
+          <div id="tilt-card" class="preserve-3d rounded-[28px] bg-gradient-to-br from-[#191e30] via-[#0e111b] to-[#0a0c14] p-5 flex flex-col items-center relative ${r.border}">
+            <div id="tilt-glare" class="pointer-events-none absolute inset-0 rounded-[28px] opacity-0 transition-opacity duration-200"></div>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-slate-400 mb-3">${c.category}</span>
+            <div class="my-1">${renderGemSVG(c, 184)}</div>
+            <h2 class="font-display text-xl font-bold text-white text-center mt-3">${c.commonName}</h2>
+            <p class="font-serif-luxury italic text-xs text-slate-300 mt-0.5 text-center">${c.scientificName}</p>
+            <p class="text-[10px] text-amber-300/80 mt-3 tracking-widest">Glisser pour incliner</p>
+          </div>
+        </div>
+
+        <div class="w-full rounded-3xl glass p-4 space-y-3 border border-white/10">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <p class="text-[10px] text-slate-400 uppercase tracking-wider">Formule chimique</p>
+              <p class="text-xs font-semibold text-amber-200 mt-0.5 break-all">${c.formula}</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-400 uppercase tracking-wider">Famille minérale</p>
+              <p class="text-xs font-semibold text-white mt-0.5">${c.family}</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-400 uppercase tracking-wider">Origine principale</p>
+              <p class="text-xs font-semibold text-white mt-0.5">${c.origin}</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-400 uppercase tracking-wider">Couleur</p>
+              <p class="text-xs font-semibold text-white mt-0.5">${c.color}</p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-white/10">
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-slate-400">Dureté (Échelle de Mohs)</span>
+              <span class="font-bold text-emerald-300">${c.mohs} / 10</span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-400" style="width:${mohsPct}%"></div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-white/10">
+            <p class="text-[10px] text-slate-400 uppercase tracking-wider mb-1">Description scientifique</p>
+            <p class="text-xs text-slate-200 leading-relaxed">${c.description}</p>
+          </div>
+
+          <div class="pt-2 border-t border-white/10">
+            <p class="text-[10px] text-amber-300 uppercase tracking-wider mb-1">Anecdote</p>
+            <p class="text-xs italic text-slate-300 leading-relaxed">« ${c.anecdote} »</p>
+          </div>
+
+          <div class="pt-2 border-t border-white/10">
+            <p class="text-[10px] text-slate-400 uppercase tracking-wider mb-1">Gisements connus</p>
+            <p class="text-xs text-slate-200">${c.localities}</p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('inspector-modal').classList.remove('hidden');
+      setup3DTilt();
+    }
+
+    function setup3DTilt() {
+      const card = document.getElementById('tilt-card');
+      const glare = document.getElementById('tilt-glare');
+      if (!card) return;
+
+      const handleMove = (clientX, clientY) => {
+        const rect = card.getBoundingClientRect();
+        const x = (clientX - rect.left) / rect.width;
+        const y = (clientY - rect.top) / rect.height;
+        const rotY = (x - 0.5) * 26;
+        const rotX = (0.5 - y) * 26;
+        card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        glare.style.opacity = '1';
+        glare.style.background = `radial-gradient(circle at ${x*100}% ${y*100}%, rgba(255,255,255,0.28), transparent 60%)`;
+      };
+
+      const reset = () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        glare.style.opacity = '0';
+      };
+
+      card.onmousemove = e => handleMove(e.clientX, e.clientY);
+      card.onmouseleave = reset;
+      card.ontouchmove = e => { if (e.touches[0]) handleMove(e.touches[0].clientX, e.touches[0].clientY); };
+      card.ontouchend = reset;
+    }
+
+    function closeInspector() {
+      SoundEngine.playClick();
+      document.getElementById('inspector-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 11. TAB 4: EXPLORATION
+    // =========================================================================
+    function renderExplore(container) {
+      const region = REGIONS.find(r => r.id === selectedRegionId) || REGIONS[0];
+      const regCards = CARDS.filter(c => c.regionId === region.id);
+      const discovered = regCards.filter(c => state.owned[c.id]).length;
+      const pct = regCards.length ? Math.round((discovered / regCards.length) * 100) : 0;
+
+      container.innerHTML = `
+        <div class="space-y-4 animate-fade-up">
+          <div>
+            <h2 class="font-display text-lg font-bold text-gold-gradient">Exploration Mondiale</h2>
+            <p class="text-[11px] text-slate-400">Touchez un gisement pour découvrir ses minéraux</p>
+          </div>
+
+          <div class="rounded-3xl glass p-2 border border-white/10 overflow-hidden">
+            <svg viewBox="0 0 600 320" class="w-full h-auto">
+              <rect width="600" height="320" fill="#0b0e18" rx="18"/>
+              <path d="M0 160 H600 M150 0 V320 M300 0 V320 M450 0 V320" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+              <g fill="#1c2338" stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                <path d="M60,55 L175,45 L195,95 L165,135 L130,150 L95,120 Z"/>
+                <path d="M165,160 L235,165 L265,215 L230,275 L195,260 L170,200 Z"/>
+                <path d="M275,50 L495,45 L535,105 L495,175 L425,180 L380,150 L315,130 L270,95 Z"/>
+                <path d="M270,138 L345,140 L370,195 L340,255 L295,245 L265,190 Z"/>
+                <path d="M455,220 L535,215 L545,260 L485,275 L455,250 Z"/>
+              </g>
+
+              ${REGIONS.map(reg => {
+                const active = reg.id === selectedRegionId;
+                return `
+                  <g class="map-node" onclick="SoundEngine.playClick(); selectedRegionId='${reg.id}'; renderExplore(document.getElementById('main-content'))">
+                    ${active ? `<circle cx="${reg.x}" cy="${reg.y}" r="14" fill="${reg.color}" opacity="0.25"><animate attributeName="r" values="10;18;10" dur="1.8s" repeatCount="indefinite"/></circle>` : ''}
+                    <circle cx="${reg.x}" cy="${reg.y}" r="${active ? 7 : 5}" fill="${reg.color}" stroke="#ffffff" stroke-width="${active ? 2 : 1}"/>
+                  </g>`;
+              }).join('')}
+            </svg>
+          </div>
+
+          <div class="rounded-3xl glass-gold p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-widest" style="color:${region.color}">Gisement</p>
+                <h3 class="font-display text-lg font-bold text-white">${region.name}</h3>
+              </div>
+              <div class="text-right">
+                <p class="font-display text-base font-bold text-amber-300">${discovered}/${regCards.length}</p>
+                <p class="text-[10px] text-slate-400">${pct}% complété</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">${region.desc}</p>
+            <div class="grid grid-cols-3 gap-2 pt-2">
+              ${regCards.map(c => {
+                const owned = !!state.owned[c.id];
+                return `
+                  <button ${owned ? `onclick="openInspector('${c.id}')"` : ''} class="rounded-2xl bg-[#0e111a] p-2 flex flex-col items-center border ${owned ? 'border-white/15' : 'border-white/5 opacity-60'}">
+                    ${renderGemSVG(c, 48, !owned)}
+                    <p class="text-[9px] text-center text-white mt-1.5 truncate w-full">${owned ? c.commonName : '???'}</p>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. TAB 5: COLLECTION & ACHIEVEMENTS
+    // =========================================================================
+    function claimCollectionReward(colId) {
+      const col = COLLECTIONS_META.find(c => c.id === colId);
+      if (!col || state.claimedCollections.includes(colId)) return;
+      if (!isCollectionComplete(state, colId)) return;
+      SoundEngine.playReward();
+      state.claimedCollections.push(colId);
+      state.packs[col.rewardPack] = (state.packs[col.rewardPack] || 0) + 1;
+      addXP(200, `Collection ${col.name} complète`);
+      showToast(`Récompense : +1 ${col.rewardLabel} !`, 'gold');
+      renderCurrentTab();
+    }
+
+    function renderCollection(container) {
+      container.innerHTML = `
+        <div class="space-y-4 animate-fade-up">
+          <div>
+            <h2 class="font-display text-lg font-bold text-gold-gradient">Collections & Succès</h2>
+            <p class="text-[11px] text-slate-400">Complétez les familles pour gagner des boosters</p>
+          </div>
+
+          <div class="space-y-2.5">
+            ${COLLECTIONS_META.map(col => {
+              const items = CARDS.filter(c => c.collections.includes(col.id));
+              const owned = items.filter(c => state.owned[c.id]).length;
+              const pct = items.length ? Math.round((owned / items.length) * 100) : 0;
+              const done = owned === items.length && items.length > 0;
+              const claimed = state.claimedCollections.includes(col.id);
+              return `
+                <div class="rounded-2xl glass p-3 border ${done && !claimed ? 'border-amber-400/60' : 'border-white/5'}">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-xl flex items-center justify-center text-sm" style="background:${col.color}25; color:${col.color}">${col.icon}</span>
+                      <div>
+                        <p class="text-xs font-semibold text-white">${col.name}</p>
+                        <p class="text-[10px] text-slate-400">Récompense : ${col.rewardLabel}</p>
+                      </div>
+                    </div>
+                    ${done && !claimed
+                      ? `<button onclick="claimCollectionReward('${col.id}')" class="btn-tactile px-2.5 py-1 rounded-lg bg-amber-400 text-[#08090e] text-[10px] font-bold">Réclamer</button>`
+                      : claimed
+                        ? `<span class="text-[10px] font-bold text-emerald-400">Complété ✓</span>`
+                        : `<span class="text-xs font-bold text-slate-300">${owned}/${items.length}</span>`
+                    }
+                  </div>
+                  <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full rounded-full transition-all" style="width:${pct}%; background:${col.color}"></div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+
+          <div>
+            <h3 class="font-display text-sm font-bold tracking-wider text-slate-200 mb-2">Succès (${state.unlockedAchievements.length}/${ACHIEVEMENTS.length})</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${ACHIEVEMENTS.map(a => {
+                const unlocked = state.unlockedAchievements.includes(a.id);
+                return `
+                  <div class="rounded-2xl p-3 glass border ${unlocked ? 'border-amber-400/45 bg-amber-400/5' : 'border-white/5 opacity-55'}">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-lg">${a.icon}</span>
+                      <span class="text-[9px] font-bold ${unlocked ? 'text-emerald-400' : 'text-slate-500'}">${unlocked ? 'Débloqué' : `+${a.xp} XP`}</span>
+                    </div>
+                    <p class="text-[11px] font-semibold text-white leading-tight">${a.title}</p>
+                    <p class="text-[9px] text-slate-400 mt-0.5 leading-snug">${a.desc}</p>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 13. INITIALIZATION
+    // =========================================================================
+    // 13. INTRO SPLASH, LIVE TIMER & INITIALIZATION
+    // =========================================================================
+    function playIntroSplashIfNeeded() {
+      const splash = document.getElementById('intro-splash');
+      if (!splash || soundSettings.introEnabled === false) return;
+      if (sessionStorage.getItem('gemstone_intro_shown') === '1') return;
+      sessionStorage.setItem('gemstone_intro_shown', '1');
+
+      const particlesBox = document.getElementById('intro-particles');
+      if (particlesBox) {
+        particlesBox.innerHTML = '';
+        for (let i = 0; i < 18; i++) {
+          const dot = document.createElement('div');
+          dot.className = 'particle';
+          const angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.3;
+          const dist = 70 + Math.random() * 140;
+          dot.style.left = '50%';
+          dot.style.top = '45%';
+          dot.style.background = i % 2 === 0 ? '#f5c842' : '#ffffff';
+          dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+          dot.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+          particlesBox.appendChild(dot);
+        }
+      }
+
+      splash.classList.remove('is-hidden');
+      setTimeout(() => {
+        splash.classList.add('is-hidden');
+      }, 2400);
+    }
+
+    function startFreePackCountdownTicker() {
+      setInterval(() => {
+        const el = document.getElementById('free-pack-timer');
+        if (!el) return;
+        const remain = getFreePackRemainingMs();
+        if (remain <= 0) {
+          if (currentTab === 'home') renderHome(document.getElementById('main-content'));
+        } else {
+          el.textContent = formatCountdown(remain);
+        }
+      }, 1000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkAchievements();
+      updateHeaderAndNav();
+      renderCurrentTab();
+      playIntroSplashIfNeeded();
+      startFreePackCountdownTicker();
+    });
+  </script>
+</body>
+</html>
