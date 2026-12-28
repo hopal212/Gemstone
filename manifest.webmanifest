@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "GEMSTONE — Collection de Pierres Précieuses",
+  "short_name": "GEMSTONE",
+  "description": "Collectionne des pierres précieuses et découvre les minéraux.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08090e",
+  "theme_color": "#08090e",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
